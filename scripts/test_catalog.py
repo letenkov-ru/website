@@ -10,10 +10,9 @@ from pathlib import Path
 
 def build(source, error=None, section='solutions'):
     output = source / 'public'
-    flags = ['--buildDrafts'] if section == 'industries' else []
     result = subprocess.run(
         [os.environ.get('HUGO', 'hugo'), '--minify', '--enableGitInfo=false',
-         *flags, '--source', str(source), '--destination', str(output)],
+         '--source', str(source), '--destination', str(output)],
         capture_output=True, text=True)
     log = result.stdout + result.stderr
     if error:
@@ -138,7 +137,7 @@ with tempfile.TemporaryDirectory() as temp:
 '''
     for suffix, lang in (('.md', 'RU'), ('.en.md', 'EN')):
         (folder / ('sample' + suffix)).write_text(
-            f'---\ndraft: true\ntitle: Industry {lang}\ndescription: Industry test {lang}\n'
+            f'---\ntitle: Industry {lang}\ndescription: Industry test {lang}\n'
             'question: Example?\n---\nTest scenario.')
     data.write_text(original + item)
     build(source, section='industries')

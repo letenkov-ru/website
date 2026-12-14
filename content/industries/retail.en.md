@@ -1,5 +1,4 @@
 ---
-draft: true
 title: Retail and e-commerce
 description: How accounts payable can spot duplicate supplier invoices, amount discrepancies and missing purchase orders before payment.
 question: How can you spot a duplicate supplier invoice before payment?

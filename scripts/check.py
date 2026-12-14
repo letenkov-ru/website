@@ -108,13 +108,9 @@ slugs += ['services/'] + [f'services/{key}/' for key in services]
 portfolio = card_ids(pages[root / 'portfolio/index.html'])
 assert {'catalog', 'funnel', 'invoices'} <= set(portfolio)
 slugs += ['portfolio/'] + [f'portfolio/{key}/' for key in portfolio]
-industry_index = root / 'industries/index.html'
-industries = card_ids(pages[industry_index]) if industry_index in pages else []
-if industries:
-    slugs += ['industries/'] + [f'industries/{key}/' for key in industries]
-else:
-    for folder in (root, root / 'en'):
-        assert not (folder / 'industries').exists(), 'Unexpected industry export'
+industries = card_ids(pages[root / 'industries/index.html'])
+assert {'retail', 'professional-services'} <= set(industries)
+slugs += ['industries/'] + [f'industries/{key}/' for key in industries]
 
 titles, descriptions = set(), set()
 for prefix, language in [('', 'ru'), ('en/', 'en')]:
@@ -147,7 +143,7 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         assert '/' + prefix + 'solutions/' in urls, path
         assert '/' + prefix + 'services/' in urls, path
         assert '/' + prefix + 'portfolio/' in urls, path
-        if industries and slug in ('solutions/', 'services/'):
+        if slug in ('solutions/', 'services/'):
             assert '/' + prefix + 'industries/' in urls, path
         if slug in ('industries/', 'portfolio/'):
             keys = industries if slug == 'industries/' else portfolio
@@ -167,6 +163,9 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
                 solution = pages[root / links[0].lstrip('/') / 'index.html']
                 assert '/' + prefix + slug in [a['href'] for a in solution.select('a')], path
                 demos = [a['href'] for a in page.select('a') if a.get('class') == 'example']
+                expected = {'industries/retail/': 'invoices', 'industries/professional-services/': 'funnel'}
+                if slug in expected:
+                    assert demos == ['/' + prefix + 'portfolio/' + expected[slug] + '/'], path
                 assert len(demos) <= 1, path
                 for demo in demos:
                     assert demo.startswith('/' + prefix + 'portfolio/'), path

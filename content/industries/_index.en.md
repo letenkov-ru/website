@@ -1,5 +1,4 @@
 ---
-draft: true
 title: Industries
 description: Explore examples for purchasing and sales teams. Check a duplicate supplier invoice or distinguish a declined proposal from an open negotiation.
 browse: Find a task by industry

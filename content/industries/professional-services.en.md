@@ -1,5 +1,4 @@
 ---
-draft: true
 title: Professional services
 description: How a practice lead can review proposal outcomes and separate declined offers from deals where the client is still deciding.
 question: Which proposals were declined and which are still under discussion?
