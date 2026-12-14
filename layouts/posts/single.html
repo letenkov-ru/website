@@ -1,0 +1,31 @@
+{{ define "main" }}
+<main id="content" class="wrap reading solution">
+  <div class="trail">
+    <a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+    {{ partial "post-date.html" . }}
+  </div>
+  <article>
+    <h1>{{ .Title }}</h1>
+    <a class="byline" href="{{ (site.GetPage "/about").RelPermalink }}">{{ site.Params.authorName }}</a>
+    <div class="content">{{ .Content }}</div>
+  </article>
+  {{ if not (where hugo.Data.solutions "id" .Params.solution) }}
+    {{ errorf "posts: unknown solution for %s" .Path }}
+  {{ end }}
+  {{ with site.GetPage (printf "/solutions/%s" .Params.solution) }}
+    <section class="related">
+      <h2>{{ $.Parent.Params.related }}</h2>
+      <a class="crosslink" href="{{ .RelPermalink }}">{{ .Title }} →</a>
+    </section>
+  {{ else }}
+    {{ errorf "posts: unknown solution for %s" .Path }}
+  {{ end }}
+  {{ with or .PrevInSection (index .Parent.RegularPages.ByDate.Reverse 0) }}
+    {{ if ne . $ }}
+      <p class="meta">{{ $.Parent.Params.more }}</p>
+      <a class="next-post" href="{{ .RelPermalink }}">{{ .Title }} →</a>
+    {{ end }}
+  {{ end }}
+  <div class="actions">{{ partial "inquiry.html" . }}</div>
+</main>
+{{ end }}

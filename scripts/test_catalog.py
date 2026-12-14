@@ -164,3 +164,27 @@ with tempfile.TemporaryDirectory() as temp:
     translation.unlink()
     build(source, 'industries: missing en/sample', section='industries')
     print('Industry addition without demo and nine negative tests passed')
+
+    data.write_text(original)
+    (folder / 'sample.md').unlink()
+    shutil.rmtree(source / 'public')
+    folder = source / 'content/posts'
+    for suffix, lang in (('.md', 'RU'), ('.en.md', 'EN')):
+        (folder / ('sample' + suffix)).write_text(
+            f'---\ntitle: Article {lang}\ndescription: Test article {lang}\n'
+            'date: 2025-01-01T10:00:00+03:00\nsolution: reporting\n---\nTest body.')
+    build(source, section='posts')
+    translation = folder / 'sample.en.md'
+    article = translation.read_text()
+    for change, message in (
+        (article.replace('Test body.', ''), 'empty body'),
+        (article.replace('Test article EN', '" "'), 'empty description'),
+        (article.replace('2025-01', '2025-02'), 'translations disagree'),
+        (article.replace('reporting', 'operations'), 'translations disagree'),
+        (article.replace('reporting', 'unknown'), 'unknown solution'),
+    ):
+        translation.write_text(change)
+        build(source, 'posts: ' + message)
+    translation.unlink()
+    build(source, 'posts: missing translation')
+    print('Post addition and six negative tests passed')

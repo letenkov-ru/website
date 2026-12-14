@@ -1,0 +1,27 @@
+{{ define "main" }}
+<main class="wrap journal" id="content">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ range .RegularPages.ByDate.Reverse }}
+    {{ $post := . }}
+    {{ if or (not .IsTranslated) .Date.IsZero }}
+      {{ errorf "posts: missing translation or date for %s" .Path }}
+    {{ end }}
+    {{ range $key, $value := dict "title" .Title "description" .Description "body" .RawContent }}
+      {{ if not (strings.TrimSpace $value) }}{{ errorf "posts: empty %s in %s" $key $post.Path }}{{ end }}
+    {{ end }}
+    {{ range .Translations }}
+      {{ if or (ne .Date.Unix $post.Date.Unix) (ne .Params.solution $post.Params.solution) }}
+        {{ errorf "posts: translations disagree on date or solution for %s" .Path }}
+      {{ end }}
+    {{ end }}
+    <article id="{{ .File.TranslationBaseName }}">
+      {{ partial "post-date.html" . }}
+      <div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></h2>
+        <p>{{ .Description }}</p>
+      </div>
+    </article>
+  {{ end }}
+</main>
+{{ end }}

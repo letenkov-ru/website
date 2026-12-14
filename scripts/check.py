@@ -112,6 +112,10 @@ industries = card_ids(pages[root / 'industries/index.html'])
 assert {'retail', 'professional-services'} <= set(industries)
 slugs += ['industries/'] + [f'industries/{key}/' for key in industries]
 
+posts = card_ids(pages[root / 'posts/index.html'])
+assert {'report-reconciliation', 'release-latency'} <= set(posts)
+slugs += ['posts/'] + [f'posts/{key}/' for key in posts]
+
 titles, descriptions = set(), set()
 for prefix, language in [('', 'ru'), ('en/', 'en')]:
     sitemap = ElementTree.parse(root / language / 'sitemap.xml')
@@ -134,7 +138,9 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         assert meta['description'] == meta['og:description'].strip() != ''
         assert meta['description'] not in descriptions, path
         descriptions.add(meta['description'])
-        person, = page.schema
+        is_post = slug.startswith('posts/') and slug != 'posts/'
+        assert len(page.schema) == (2 if is_post else 1), path
+        person = page.schema[0]
         assert person['@type'] == 'Person' and person['name'] and 'image' not in person
         urls = {x['href'] for x in page.select('a')}
         assert external <= urls and 'mailto:eugene@letenkov.ru' in urls
@@ -145,11 +151,30 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         assert '/' + prefix + 'portfolio/' in urls, path
         if slug in ('solutions/', 'services/'):
             assert '/' + prefix + 'industries/' in urls, path
-        if slug in ('industries/', 'portfolio/'):
-            keys = industries if slug == 'industries/' else portfolio
+        assert '/' + prefix + 'posts/' in urls, path
+        if slug in ('industries/', 'portfolio/', 'posts/'):
+            keys = {'industries/': industries, 'portfolio/': portfolio, 'posts/': posts}[slug]
+            if slug == 'posts/':
+                dates = [tag['datetime'] for tag in page.select('time')]
+                assert len(dates) == len(posts) and dates == sorted(dates, reverse=True), path
             assert card_ids(page) == keys, path
             targets = ['/' + prefix + slug + key + '/' for key in keys]
             assert [a['href'] for a in page.select('a') if a['href'] in targets] == targets, path
+        elif is_post:
+            post = page.schema[1]
+            assert post['@type'] == 'BlogPosting' and post['url'] == url, path
+            assert post['headline'] == meta['og:title'] and post['description'] == meta['description'], path
+            assert post['inLanguage'] == language and post['author']['@id'] == person['@id'], path
+            assert post['datePublished'] == meta['article:published_time'], path
+            assert [t['datetime'] for t in page.select('time')] == [post['datePublished'][:10]], path
+            assert subjects(page) == [post['headline']], path
+            solution, = related(page)
+            assert solution.startswith('/' + prefix + 'solutions/'), path
+            target = pages[root / solution.lstrip('/') / 'index.html']
+            assert '/' + prefix + slug in [a['href'] for a in target.select('a')], path
+            next_slug = posts[(posts.index(slug.split('/')[1]) + 1) % len(posts)]
+            assert [a['href'] for a in page.select('a') if a.get('class') == 'next-post'] == [
+                '/' + prefix + 'posts/' + next_slug + '/'], path
         elif slug.startswith(('industries/', 'portfolio/')):
             assert subjects(page) == [meta['og:title']], path
             links = related(page)
