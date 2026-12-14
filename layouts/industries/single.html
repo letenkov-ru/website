@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $items := partialCached "industries.html" . site.Language.Lang }}
+{{ $item := index (where $items "id" .File.TranslationBaseName) 0 }}
+{{ $solution := index (where hugo.Data.solutions "id" $item.solution) 0 }}
+<main class="wrap reading solution" id="content">
+  <div class="trail">
+    <a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+    <span class="meta">{{ T $solution.status }}</span>
+  </div>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.question }}</p>
+  {{ with $item.demo }}
+    {{ with site.GetPage (printf "/portfolio/%s" .) }}
+      <div class="actions"><a class="example" href="{{ .RelPermalink }}">{{ $.Parent.Params.demo }} · {{ .Title }} →</a></div>
+    {{ end }}
+  {{ end }}
+  <div class="content">{{ .Content }}</div>
+  <section class="related">
+    <h2>{{ .Parent.Params.related }}</h2>
+    <ul>
+      {{ range slice (printf "/solutions/%s" $item.solution) (printf "/services/%s" $item.service) }}
+        {{ with site.GetPage . }}
+          <li><a class="crosslink" href="{{ .RelPermalink }}">{{ .Title }} →</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </section>
+  <div class="actions">
+    {{ partial "inquiry.html" . }}
+    <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>
+  </div>
+</main>
+{{ end }}

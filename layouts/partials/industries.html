@@ -1,0 +1,41 @@
+{{/* Called only when the section is visible. Keep industry links in one registry. */}}
+{{ $items := sort hugo.Data.industries "weight" }}
+{{ $section := site.GetPage "/industries" }}
+{{ if or (not $items) (not $section.IsTranslated) (ne (len $items) (len $section.RegularPages)) }}
+  {{ errorf "industries: check registry and section translations for %s" site.Language.Lang }}
+{{ end }}
+{{ $seen := newScratch }}
+{{ range $items }}
+  {{ $id := .id }}
+  {{ if or (not (findRE "^[a-z0-9]+(-[a-z0-9]+)*$" $id)) ($seen.Get $id) }}
+    {{ errorf "industries: invalid or duplicate id %q" $id }}
+  {{ end }}
+  {{ $seen.Set $id true }}
+  {{ $key := printf "weight:%v" .weight }}
+  {{ if or (not (in (slice "int" "int64" "uint64") (printf "%T" .weight))) ($seen.Get $key) }}
+    {{ errorf "industries: invalid or duplicate weight for %s" $id }}
+  {{ end }}
+  {{ $seen.Set $key true }}
+  {{ with site.GetPage (printf "/industries/%s" $id) }}
+    {{ range $field, $value := dict "title" .Title "description" .Description "question" .Params.question "body" .RawContent }}
+      {{ if not (strings.TrimSpace (default "" $value)) }}
+        {{ errorf "industries: empty %s in %s" $field $id }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "industries: missing %s/%s" site.Language.Lang $id }}
+  {{ end }}
+  {{ $service := index (where hugo.Data.services "id" .service) 0 }}
+  {{ if not (where hugo.Data.solutions "id" .solution) }}
+    {{ errorf "industries: unknown solution for %s" $id }}
+  {{ else if or (not $service) (not (in $service.solution_ids .solution)) }}
+    {{ errorf "industries: incompatible service for %s" $id }}
+  {{ end }}
+  {{ if .demo }}
+    {{ $demo := site.GetPage (printf "/portfolio/%s" .demo) }}
+    {{ if or (not $demo) (ne $demo.Params.evidence_type "demo") (ne $demo.Params.solution .solution) (ne $demo.Params.service .service) }}
+      {{ errorf "industries: incompatible demo for %s" $id }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $items }}

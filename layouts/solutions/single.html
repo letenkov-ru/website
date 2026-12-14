@@ -11,6 +11,21 @@
   <p class="lead">{{ $copy.problem }} {{ $copy.offer }}</p>
   <div class="content">{{ .Content }}</div>
   {{ partial "related.html" . }}
+  {{ with partialCached "industry-section.html" . site.Language.Lang }}
+    {{ $section := . }}
+    {{ with where (partialCached "industries.html" . site.Language.Lang) "solution" $item.id }}
+      <section class="related">
+        <h2>{{ $section.Title }}</h2>
+        <ul>
+          {{ range . }}
+            {{ with site.GetPage (printf "/industries/%s" .id) }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }} →</a></li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  {{ end }}
   <div class="actions">
     {{ partial "inquiry.html" . }}
     <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>

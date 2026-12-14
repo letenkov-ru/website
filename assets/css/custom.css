@@ -111,3 +111,4 @@ footer {padding-bottom:30px}
 @media(max-width:450px){
   header nav {font-size:clamp(12px,3.55vw,14px);gap:3px}
 }
+.offers.industries {grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}

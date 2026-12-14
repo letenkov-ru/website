@@ -1,0 +1,21 @@
+{{ define "main" }}
+<main class="catalog band" id="content">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <div class="offers industries">
+      {{ range $item := partialCached "industries.html" . site.Language.Lang }}
+        {{ with site.GetPage (printf "/industries/%s" $item.id) }}
+          <article id="{{ $item.id }}">
+            {{ with $item.demo }}
+              {{ partial "portfolio/illustration.html" (site.GetPage (printf "/portfolio/%s" .)) }}
+            {{ end }}
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></h2>
+            <p>{{ .Params.question }}</p>
+          </article>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ end }}

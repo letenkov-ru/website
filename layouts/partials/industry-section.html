@@ -1,0 +1,3 @@
+{{/* GetPage can resolve a draft section even when it has no published children. */}}
+{{ $section := site.GetPage "/industries" }}
+{{ return (and $section $section.RegularPages $section) }}

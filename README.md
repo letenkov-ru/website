@@ -29,7 +29,7 @@ python3 scripts/test_catalog.py
 
 В [релизе v0.4.0](https://github.com/letenkov-ru/website/releases/tag/v0.4.0) добавлены разбор собственного сайта и два демонстрационных расчёта. Откройте http://localhost:1313/portfolio/ или http://localhost:1313/en/portfolio/. [Проверки и снимки](docs/RELEASE-0.4.0.md).
 
-Следующий этап — [ТЗ v0.5.0](docs/INDUSTRIES-0.5.0.md) по отраслевым предложениям. Выбор сегментов ещё открыт.
+Следующий этап — [ТЗ v0.5.0](docs/INDUSTRIES-0.5.0.md) по отраслевым предложениям. Выбор сегментов ещё открыт. Для [локальной проверки](docs/RELEASE-0.5.0.md) запустите `hugo server -D --disableFastRender` и откройте http://localhost:1313/industries/. Обычная сборка исключает черновики.
 
 - [Руководство владельца](USER_GUIDE.md) описывает тексты, контакты и каталог.
 - [Архитектура](ARCHITECTURE.md) и [ADR](docs/adr/README.md) фиксируют устройство сайта.
