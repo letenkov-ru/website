@@ -11,6 +11,7 @@
 | [0005](0005-release-controls.md) | PR и контроль публикации | Proposed |
 | [0006](0006-scope-and-evidence.md) | Поэтапное развитие и достоверность | Proposed |
 | [0007](0007-solutions-section.md) | Каталог как раздел Hugo | Proposed |
+| [0008](0008-services.md) | Услуги и связи с решениями | Proposed |
 
 ## Шаблон нового ADR
 

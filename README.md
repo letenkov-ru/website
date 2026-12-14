@@ -23,8 +23,9 @@ python3 scripts/test_catalog.py
 
 ## Изменения
 
-Кандидат v0.2.0 добавляет [каталог](docs/CATALOG-0.2.0.md) из 14 пар страниц. Локально откройте http://localhost:1313/solutions/ и http://localhost:1313/en/solutions/. [Результаты и снимки](docs/RELEASE-0.2.0.md).
+[Релиз v0.2.0](https://github.com/letenkov-ru/website/releases/tag/v0.2.0) добавляет [каталог](docs/CATALOG-0.2.0.md) из 14 пар страниц. Локально откройте http://localhost:1313/solutions/ и http://localhost:1313/en/solutions/. [Результаты и снимки](docs/RELEASE-0.2.0.md).
 
+- Следующий этап описан в [ТЗ на услуги v0.3.0](docs/SERVICES-0.3.0.md).
 - [Руководство владельца](USER_GUIDE.md) описывает тексты, контакты и каталог.
 - [Архитектура](ARCHITECTURE.md) и [ADR](docs/adr/README.md) фиксируют устройство сайта.
 - [Проверки](TESTING.md) и [отчёт](docs/RELEASE-REPORT.md) содержат сценарии, результаты и снимки.
