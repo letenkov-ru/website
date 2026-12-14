@@ -1,0 +1,10 @@
+- id: retail
+  weight: 10
+  solution: documents
+  service: discovery
+  demo: invoices
+- id: professional-services
+  weight: 20
+  solution: sales
+  service: discovery
+  demo: funnel

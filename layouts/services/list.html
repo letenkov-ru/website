@@ -4,6 +4,9 @@
   <div class="wrap">
     <h1>{{ .Title }}</h1>
     {{ .Content }}
+    {{ with partialCached "industry-section.html" . site.Language.Lang }}
+      <div class="actions"><a href="{{ .RelPermalink }}">{{ .Params.browse }} →</a></div>
+    {{ end }}
     <div class="offers formats">
       {{ range $i, $item := $registry.items }}
         {{ with site.GetPage (printf "/services/%s" $item.id) }}

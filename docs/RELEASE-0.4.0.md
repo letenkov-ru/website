@@ -1,6 +1,8 @@
 # v0.4.0 · портфолио
 
-Кандидат от 14.12.2026 в feature/portfolio. База [v0.3.0](https://github.com/letenkov-ru/website/releases/tag/v0.3.0), 61d625b. Реализация [52ce03a87ddae22eb7db0c0b20536d2a70e6e44e](https://github.com/letenkov-ru/website/commit/52ce03a87ddae22eb7db0c0b20536d2a70e6e44e). Перечень файлов с документацией и снимками — в PR или `git diff --name-only v0.3.0...HEAD` в ветке кандидата. Публикация не выполнялась.
+Опубликовано 14.12.2026. Аннотированный тег и [GitHub Release v0.4.0](https://github.com/letenkov-ru/website/releases/tag/v0.4.0) указывают на cdedc0ceda87478b68a1bad7a8631c50cf172171. [Изменения от v0.3.0](https://github.com/letenkov-ru/website/compare/v0.3.0...v0.4.0).
+
+[PR #26](https://github.com/letenkov-ru/website/pull/26) прошёл [CI](https://github.com/letenkov-ru/website/actions/runs/49283769413) и объединён в main. После [публикации Pages](https://github.com/letenkov-ru/website/actions/runs/49339375709) проверены ответы HTTP 200 и заголовки всех восьми новых страниц — списков, разбора каталогов, сверки счетов и воронки в RU и EN.
 
 ## Проверки портфолио
 
@@ -23,7 +25,7 @@
 
 ### Lighthouse и ограничения
 
-Lighthouse 13.8.0, Chrome 158 headless, стандартная мобильная эмуляция. Локально на http://127.0.0.1:19886 проверены главная, список портфолио, catalog, invoices и funnel в обеих локалях. Для invoices повторный замер после правки на порту 19887. Все десять адресов получили 100 по Performance, Accessibility и SEO. Замеры лабораторные, по одному для конечного варианта каждой страницы. Остались рекомендации по кешированию и блокировке отрисовки. Полный аудит WCAG, Safari, физические устройства, доставка почты и production v0.4.0 — NOT RUN.
+Lighthouse 13.8.0, Chrome 158 headless, стандартная мобильная эмуляция. Локально на http://127.0.0.1:19886 проверены главная, список портфолио, catalog, invoices и funnel в обеих локалях. Для invoices повторный замер после правки на порту 19887. Все десять адресов получили 100 по Performance, Accessibility и SEO. Замеры лабораторные, по одному для конечного варианта каждой страницы. Остались рекомендации по кешированию и блокировке отрисовки. Полный аудит WCAG, Safari, физические устройства, доставка почты и измерения Lighthouse на production v0.4.0 — NOT RUN.
 
 ### Материалы для приёмки
 
@@ -34,8 +36,8 @@ Lighthouse 13.8.0, Chrome 158 headless, стандартная мобильна�
 | Счета | [390](screenshots/v0.4.0/invoicesru390light.png) / [1440](screenshots/v0.4.0/invoicesru1440light.png) | [390](screenshots/v0.4.0/invoicesen390dark.png) / [1440](screenshots/v0.4.0/invoicesen1440dark.png) |
 | Воронка | [390](screenshots/v0.4.0/funnelru390light.png) / [1440](screenshots/v0.4.0/funnelru1440light.png) | [390](screenshots/v0.4.0/funnelen390dark.png) / [1440](screenshots/v0.4.0/funnelen1440dark.png) |
 
-Для локального просмотра запустите `hugo server --disableFastRender` и откройте http://localhost:1313/portfolio/. Публичный preview не создавался. Примеры ограничены заданными данными и правилами. Изменения входных данных требуют сверки описаний. Владелец проверяет формулировки и ADR-0009 перед выпуском.
+Для локального просмотра запустите `hugo server --disableFastRender` и откройте http://localhost:1313/portfolio/. Публичный preview не создавался. Примеры ограничены заданными данными и правилами. Изменения входных данных требуют сверки описаний. Статус ADR-0009 остаётся Proposed.
 
 ### Откат
 
-До согласованного merge зафиксировать последний успешный SHA Pages. При регрессии подготовить отдельный revert PR, проверить возврат 52 страниц v0.3.0 и отсутствие ссылок на удалённый раздел. После согласования проверить обе локали и HTTPS по [плану отката](../DEPLOYMENT.md).
+Предыдущая опубликованная версия — v0.3.0 (61d625b). При регрессии подготовить отдельный revert PR, проверить возврат 52 страниц v0.3.0 и отсутствие ссылок на удалённый раздел. После согласования проверить обе локали и HTTPS по [плану отката](../DEPLOYMENT.md).

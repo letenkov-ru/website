@@ -27,7 +27,9 @@ python3 scripts/test_catalog.py
 
 [Релиз v0.3.0](https://github.com/letenkov-ru/website/releases/tag/v0.3.0) добавляет семь форматов сотрудничества и двусторонние ссылки между услугами и решениями. Откройте http://localhost:1313/services/ и http://localhost:1313/en/services/. См. [ТЗ](docs/SERVICES-0.3.0.md) и [отчёт со снимками](docs/RELEASE-0.3.0.md).
 
-В кандидате v0.4.0 добавлены разбор собственного сайта и два демонстрационных расчёта. Откройте http://localhost:1313/portfolio/ или http://localhost:1313/en/portfolio/. [Проверки и снимки](docs/RELEASE-0.4.0.md).
+В [релизе v0.4.0](https://github.com/letenkov-ru/website/releases/tag/v0.4.0) добавлены разбор собственного сайта и два демонстрационных расчёта. Откройте http://localhost:1313/portfolio/ или http://localhost:1313/en/portfolio/. [Проверки и снимки](docs/RELEASE-0.4.0.md).
+
+В кандидате v0.5.0 добавлены страницы торговли и профессиональных услуг. Откройте http://localhost:1313/industries/ или http://localhost:1313/en/industries/. [ТЗ](docs/INDUSTRIES-0.5.0.md) и [результаты проверок](docs/RELEASE-0.5.0.md).
 
 - [Руководство владельца](USER_GUIDE.md) описывает тексты, контакты и каталог.
 - [Архитектура](ARCHITECTURE.md) и [ADR](docs/adr/README.md) фиксируют устройство сайта.

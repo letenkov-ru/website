@@ -3,6 +3,9 @@
   <div class="wrap">
     <h1>{{ .Title }}</h1>
     {{ .Content }}
+    {{ with partialCached "industry-section.html" . site.Language.Lang }}
+      <div class="actions"><a href="{{ .RelPermalink }}">{{ .Params.browse }} →</a></div>
+    {{ end }}
     {{ partial "offers.html" . }}
   </div>
 </main>

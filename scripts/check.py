@@ -108,6 +108,10 @@ slugs += ['services/'] + [f'services/{key}/' for key in services]
 portfolio = card_ids(pages[root / 'portfolio/index.html'])
 assert {'catalog', 'funnel', 'invoices'} <= set(portfolio)
 slugs += ['portfolio/'] + [f'portfolio/{key}/' for key in portfolio]
+industries = card_ids(pages[root / 'industries/index.html'])
+assert {'retail', 'professional-services'} <= set(industries)
+slugs += ['industries/'] + [f'industries/{key}/' for key in industries]
+
 titles, descriptions = set(), set()
 for prefix, language in [('', 'ru'), ('en/', 'en')]:
     sitemap = ElementTree.parse(root / language / 'sitemap.xml')
@@ -139,11 +143,14 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         assert '/' + prefix + 'solutions/' in urls, path
         assert '/' + prefix + 'services/' in urls, path
         assert '/' + prefix + 'portfolio/' in urls, path
-        if slug == 'portfolio/':
-            assert card_ids(page) == portfolio, path
-            targets = ['/' + prefix + slug + key + '/' for key in portfolio]
+        if slug in ('solutions/', 'services/'):
+            assert '/' + prefix + 'industries/' in urls, path
+        if slug in ('industries/', 'portfolio/'):
+            keys = industries if slug == 'industries/' else portfolio
+            assert card_ids(page) == keys, path
+            targets = ['/' + prefix + slug + key + '/' for key in keys]
             assert [a['href'] for a in page.select('a') if a['href'] in targets] == targets, path
-        elif slug.startswith('portfolio/'):
+        elif slug.startswith(('industries/', 'portfolio/')):
             assert subjects(page) == [meta['og:title']], path
             links = related(page)
             assert len(links) == 2, path
@@ -152,7 +159,21 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
             assert links[1] in related(pages[root / links[0].lstrip('/') / 'index.html']), path
             if language == 'en':
                 assert links == ['/en' + dest for dest in related(pages[root / slug / 'index.html'])], path
-            if slug == 'portfolio/catalog/':
+            if slug.startswith('industries/'):
+                solution = pages[root / links[0].lstrip('/') / 'index.html']
+                assert '/' + prefix + slug in [a['href'] for a in solution.select('a')], path
+                demos = [a['href'] for a in page.select('a') if a.get('class') == 'example']
+                expected = {'industries/retail/': 'invoices', 'industries/professional-services/': 'funnel'}
+                if slug in expected:
+                    assert demos == ['/' + prefix + 'portfolio/' + expected[slug] + '/'], path
+                assert len(demos) <= 1, path
+                for demo in demos:
+                    assert demo.startswith('/' + prefix + 'portfolio/'), path
+                    assert related(pages[root / demo.lstrip('/') / 'index.html']) == links, path
+                if language == 'en':
+                    assert demos == ['/en' + a['href'] for a in pages[root / slug / 'index.html'].select('a')
+                                     if a.get('class') == 'example'], path
+            elif slug == 'portfolio/catalog/':
                 assert evidence <= urls, path
             elif slug == 'portfolio/invoices/':
                 assert [row['data-result'] for row in page.select('details')] == [

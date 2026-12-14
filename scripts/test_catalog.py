@@ -120,3 +120,47 @@ with tempfile.TemporaryDirectory() as temp:
     project.unlink()
     build(source, 'portfolio: check translation')
     print('Four portfolio safeguards passed')
+
+    project.write_text(original)
+    shutil.rmtree(source / 'public')
+    folder = source / 'content/industries'
+    data = source / 'data/industries.yaml'
+    original = data.read_text()
+    weights = [int(value) for value in re.findall(r'weight:\s*(-?\d+)', original)]
+    weight = max(weights) + 1
+    existing = re.search(r'^- id: (.+)$', original, re.M)[1]
+    item = f'''
+- id: sample
+  weight: {weight}
+  solution: documents
+  service: discovery
+'''
+    for suffix, lang in (('.md', 'RU'), ('.en.md', 'EN')):
+        (folder / ('sample' + suffix)).write_text(
+            f'---\ntitle: Industry {lang}\ndescription: Industry test {lang}\n'
+            'question: Example?\n---\nTest scenario.')
+    data.write_text(original + item)
+    build(source, section='industries')
+    for prefix in ('', 'en'):
+        output = source / 'public' / prefix / 'industries'
+        assert 'class=example' not in (output / 'sample/index.html').read_text()
+        cards = re.findall(r'<article id="?([a-z0-9-]+)', (output / 'index.html').read_text())
+        assert len(cards) == len(weights) + 1 and cards[-1] == 'sample', cards
+    for invalid, message in (
+        (item.replace('id: sample', 'id: ' + existing), 'duplicate id'),
+        (item.replace(f'weight: {weight}', f'weight: {weights[0]}'), 'duplicate weight'),
+        (item.replace('documents', 'missing-id'), 'unknown solution'),
+        (item.replace('discovery', 'audit'), 'incompatible service'),
+        (item + '  demo: missing-id\n', 'incompatible demo'),
+        (item + '  demo: funnel\n', 'incompatible demo'),
+        (item + '  demo: catalog\n', 'incompatible demo'),
+    ):
+        data.write_text(original + invalid)
+        build(source, message, section='industries')
+    data.write_text(original + item)
+    translation = folder / 'sample.en.md'
+    translation.write_text(translation.read_text().replace('question: Example?', 'question: " "'))
+    build(source, 'industries: empty question', section='industries')
+    translation.unlink()
+    build(source, 'industries: missing en/sample', section='industries')
+    print('Industry addition without demo and nine negative tests passed')
