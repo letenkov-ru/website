@@ -88,12 +88,19 @@ def subjects(page):
             for a in page.select('a') if a.get('class') == 'inquiry']
 
 
+def related(page):
+    return [a['href'] for a in page.select('a') if a.get('class') == 'crosslink']
+
+
+services = card_ids(pages[root / 'services/index.html'])
+assert {'consultation', 'discovery', 'audit', 'design', 'pilot', 'implementation', 'support'} <= set(services)
 catalog = card_ids(pages[root / 'solutions/index.html'])
 featured = card_ids(pages[root / 'index.html'])
 assert len(catalog) >= 14 and len(featured) == 6
 assert {'documents', 'reporting', 'knowledge', 'contracts', 'audit', 'mvp'} == set(featured)
 assert featured == [key for key in catalog if key in featured]
 slugs = ['', 'about/', 'expertise/', 'solutions/'] + [f'solutions/{key}/' for key in catalog]
+slugs += ['services/'] + [f'services/{key}/' for key in services]
 titles, descriptions = set(), set()
 for prefix, language in [('', 'ru'), ('en/', 'en')]:
     sitemap = ElementTree.parse(root / language / 'sitemap.xml')
@@ -123,17 +130,28 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         alternate = ('/' if prefix else '/en/') + slug
         assert [a['href'] for a in page.select('a') if 'lang' in a] == [alternate], path
         assert '/' + prefix + 'solutions/' in urls, path
-        if slug in ('', 'solutions/'):
-            ids = catalog if slug else featured
+        assert '/' + prefix + 'services/' in urls, path
+        if slug in ('', 'solutions/', 'services/'):
+            ids = {'': featured, 'solutions/': catalog, 'services/': services}[slug]
             assert card_ids(page) == ids, path
-            targets = ['/' + prefix + 'solutions/' + key + '/' for key in ids]
+            targets = ['/' + prefix + (slug or 'solutions/') + key + '/' for key in ids]
             assert [a['href'] for a in page.select('a') if a['href'] in targets] == targets, path
             assert subjects(page) == [subjects(pages[root / target.lstrip('/') / 'index.html'])[0]
                                       for target in targets], path
             if not slug:
                 assert {'solutions', 'services', 'contact'} <= page.ids
-        elif slug.startswith('solutions/'):
+        elif slug.startswith(('solutions/', 'services/')):
             assert subjects(page) == [meta['og:title']], path
-            assert len(page.select('h2')) >= 6, path  # Five sections and the footer.
+            assert len(page.select('h2')) >= 7, path  # Five sections, related links and footer.
+            section = 'services/' if slug.startswith('solutions/') else 'solutions/'
+            destinations = related(page)
+            assert destinations and len(destinations) == len(set(destinations)), path
+            for dest in destinations:
+                assert dest.startswith('/' + prefix + section), (path, dest)
+                target = pages[root / dest.lstrip('/') / 'index.html']
+                assert '/' + prefix + slug in related(target), (path, dest)
+            if language == 'en':
+                original = pages[root / slug / 'index.html']
+                assert destinations == ['/en' + dest for dest in related(original)], path
 assert (root / 'ru/index.html') in pages
 print(f'Checked {len(titles)} content pages, {len(pages)} HTML files and three sitemaps')

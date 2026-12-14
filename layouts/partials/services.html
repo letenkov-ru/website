@@ -1,0 +1,54 @@
+{{/* Cached per language. Validate the registry and build both directions together. */}}
+{{ $items := sort hugo.Data.services "weight" }}
+{{ $solutionIDs := apply hugo.Data.solutions "index" "." "id" }}
+{{ $seen := newScratch }}
+{{ $bySolution := newScratch }}
+{{ $byService := newScratch }}
+{{ $section := site.GetPage "/services" }}
+{{ if ne (len $items) (len $section.RegularPages) }}
+  {{ errorf "services: page count differs from registry for %s" site.Language.Lang }}
+{{ end }}
+{{ range $items }}
+  {{ $id := .id }}
+  {{ if or (not (findRE "^[a-z0-9]+(-[a-z0-9]+)*$" $id)) ($seen.Get $id) }}
+    {{ errorf "services: invalid or duplicate id %q" $id }}
+  {{ end }}
+  {{ $seen.Set $id true }}
+  {{ $weight := printf "weight:%v" .weight }}
+  {{ if or (not (in (slice "int" "int64" "uint64") (printf "%T" .weight))) ($seen.Get $weight) }}
+    {{ errorf "services: invalid or duplicate weight for %s" $id }}
+  {{ end }}
+  {{ $seen.Set $weight true }}
+  {{ $page := site.GetPage (printf "/services/%s" $id) }}
+  {{ with $page }}
+    {{ range $field, $value := dict "title" .Title "description" .Description "situation" .Params.situation "deliverable" .Params.deliverable "body" .RawContent }}
+      {{ if not (strings.TrimSpace (default "" $value)) }}
+        {{ errorf "services: empty %s in %s" $field $page.Path }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "services: missing %s/%s" site.Language.Lang $id }}
+  {{ end }}
+  {{ if or (not (reflect.IsSlice .solution_ids)) (not .solution_ids) }}
+    {{ errorf "services: expected nonempty solution_ids for %s" $id }}
+  {{ else }}
+    {{ if ne (len .solution_ids) (len (uniq .solution_ids)) }}
+      {{ errorf "services: duplicate solution_ids for %s" $id }}
+    {{ end }}
+    {{ range $key := .solution_ids }}
+      {{ if not (in $solutionIDs $key) }}
+        {{ errorf "services: unknown solution %s for %s" $key $id }}
+      {{ else }}
+        {{ $solution := site.GetPage (printf "/solutions/%s" $key) }}
+        {{ $byService.Add $id (slice $solution) }}
+        {{ $bySolution.Add $key (slice $page) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range hugo.Data.solutions }}
+  {{ if not ($bySolution.Get .id) }}
+    {{ errorf "services: no service linked to solution %s" .id }}
+  {{ end }}
+{{ end }}
+{{ return (dict "items" $items "byService" $byService.Values "bySolution" $bySolution.Values) }}

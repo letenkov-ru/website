@@ -1,0 +1,17 @@
+{{ $registry := partialCached "services.html" . site.Language.Lang }}
+{{ $labels := (site.GetPage "/services").Params }}
+{{ $key := .File.TranslationBaseName }}
+{{ $links := index $registry.bySolution $key }}
+{{ $heading := $labels.related }}
+{{ if eq .Section "services" }}
+  {{ $links = index $registry.byService $key }}
+  {{ $heading = $labels.examples }}
+{{ end }}
+<section class="related">
+  <h2>{{ $heading }}</h2>
+  <ul>
+    {{ range $links }}
+      <li><a class="crosslink" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></li>
+    {{ end }}
+  </ul>
+</section>

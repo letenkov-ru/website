@@ -1,5 +1,6 @@
 """Exercise content edits on an isolated copy without touching the checkout."""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -7,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 
-def build(source, error=None):
+def build(source, error=None, section='solutions'):
     output = source / 'public'
     result = subprocess.run(
         [os.environ.get('HUGO', 'hugo'), '--minify', '--enableGitInfo=false',
@@ -20,7 +21,7 @@ def build(source, error=None):
         assert result.returncode == 0, log
         subprocess.run([sys.executable, 'scripts/check.py', str(output)], check=True)
         for prefix in ('', 'en'):
-            assert (output / prefix / 'solutions/sample/index.html').is_file()
+            assert (output / prefix / section / 'sample/index.html').is_file()
 
 
 with tempfile.TemporaryDirectory() as temp:
@@ -48,6 +49,12 @@ with tempfile.TemporaryDirectory() as temp:
   ru: {title: Sample RU, problem: Пример, offer: Проверка}
   en: {title: Sample EN, problem: Sample, offer: Check}
 '''
+    services = source / 'data/services.yaml'
+    registry = services.read_text()
+    # A new solution must be reachable from at least one service.
+    services.write_text(re.sub(r'(solution_ids:\s*\[)', r'\1sample, ', registry, count=1))
+    weights = [int(value) for value in re.findall(r'weight:\s*(-?\d+)', registry)]
+    next_weight = str(max(weights) + 1)
     data.write_text(original + item)
     build(source)
     for invalid, message in (
@@ -61,3 +68,39 @@ with tempfile.TemporaryDirectory() as temp:
     (folder / 'sample.en.md').unlink()
     build(source, 'solutions: missing en/sample')
     print('Catalog addition and four negative tests passed')
+
+    # Restore the original solutions before testing service-only changes.
+    (folder / 'sample.md').unlink()
+    data.write_text(original)
+    services.write_text(registry)
+    shutil.rmtree(source / 'public')
+    folder = source / 'content/services'
+    for suffix in ('.md', '.en.md'):
+        sample = (folder / ('discovery' + suffix)).read_text()
+        title = 'Sample RU' if suffix == '.md' else 'Sample EN'
+        fields = (f'---\ntitle: {title}\ndescription: {title} test\n'
+                  'situation: Example\ndeliverable: Summary\n---')
+        (folder / ('sample' + suffix)).write_text(fields + sample.split('---', 2)[2])
+    item = '''
+- id: sample
+  weight: NEXT
+  solution_ids: [documents]
+'''.replace('NEXT', next_weight)
+    services.write_text(registry + item)
+    build(source, section='services')
+    for invalid, message in (
+        (item.replace('id: sample', 'id: discovery'), 'duplicate id'),
+        (item.replace('weight: ' + next_weight, 'weight: ' + str(weights[0])), 'duplicate weight'),
+        (item.replace('documents', 'missing-id'), 'unknown solution'),
+        (item.replace('documents', 'documents, documents'), 'duplicate solution_ids'),
+        (item.replace('documents', ''), 'nonempty solution_ids'),
+    ):
+        services.write_text(registry + invalid)
+        build(source, message)
+    services.write_text(registry + item)
+    translation = folder / 'sample.en.md'
+    translation.write_text(translation.read_text().replace('deliverable: Summary', 'deliverable: " "'))
+    build(source, 'empty deliverable')
+    translation.unlink()
+    build(source, 'services: missing en/sample')
+    print('Service addition and seven negative tests passed')

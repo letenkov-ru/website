@@ -1,0 +1,21 @@
+- id: consultation
+  weight: 10
+  solution_ids: [assistant, ai-access, mvp]
+- id: discovery
+  weight: 20
+  solution_ids: [documents, correspondence, projects, sales]
+- id: audit
+  weight: 30
+  solution_ids: [audit, operations, ai-access]
+- id: design
+  weight: 40
+  solution_ids: [reporting, knowledge, integration]
+- id: pilot
+  weight: 50
+  solution_ids: [mvp, assistant, contracts, support]
+- id: implementation
+  weight: 60
+  solution_ids: [integration, documents, reporting]
+- id: support
+  weight: 70
+  solution_ids: [operations, knowledge]
