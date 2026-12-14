@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $registry := partialCached "services.html" . site.Language.Lang }}
+<main class="catalog band" id="content">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <div class="offers formats">
+      {{ range $i, $item := $registry.items }}
+        {{ with site.GetPage (printf "/services/%s" $item.id) }}
+          <article id="{{ $item.id }}">
+            <span class="meta" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></h2>
+            <p>{{ .Params.situation }}</p>
+            <div class="outcome">
+              <span class="meta">{{ $.Params.result }}</span>
+              <p>{{ .Params.deliverable }}</p>
+            </div>
+            {{ partial "inquiry.html" . }}
+          </article>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ end }}

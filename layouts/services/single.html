@@ -1,0 +1,16 @@
+{{ define "main" }}
+<main class="wrap reading solution" id="content">
+  <div class="trail">
+    <a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Params.all }}</a>
+  </div>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.deliverable }}</p>
+  <div class="content">{{ .Content }}</div>
+  {{ partial "related.html" . }}
+  <p>{{ .Parent.Params.prompt }}</p>
+  <div class="actions">
+    {{ partial "inquiry.html" . }}
+    <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>
+  </div>
+</main>
+{{ end }}

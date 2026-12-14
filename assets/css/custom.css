@@ -86,3 +86,10 @@ footer {padding-bottom:30px}
 .solution .lead {border-bottom:1px solid var(--line);padding-bottom:32px}
 .solution .content h2 {font-size:clamp(23px,2.1vw,30px);margin:32px 0 12px}
 .solution .inquiry {padding:12px 22px;background:var(--accent);color:var(--on);border-radius:9px}
+.formats .outcome {border-top:1px solid var(--line);padding-top:14px;width:100%;margin-top:auto}
+.formats .outcome p {margin-top:5px;color:var(--ink)}
+.formats .inquiry {margin-top:0}
+.related {margin:36px 0 28px;padding:24px;border-radius:16px;background:var(--soft)}
+.related h2 {font-size:clamp(23px,2.1vw,30px);margin-bottom:14px}
+.related ul {display:flex;flex-wrap:wrap;gap:4px 24px}
+.crosslink {color:var(--accent);font-weight:600;gap:8px}

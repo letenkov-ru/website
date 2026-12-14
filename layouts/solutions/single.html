@@ -10,6 +10,7 @@
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ $copy.problem }} {{ $copy.offer }}</p>
   <div class="content">{{ .Content }}</div>
+  {{ partial "related.html" . }}
   <div class="actions">
     {{ partial "inquiry.html" . }}
     <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>

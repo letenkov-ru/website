@@ -24,7 +24,13 @@
     </div>
   </section>
   <section class="wrap split" id="services">
-    <div><p class="label">{{ $p.services }}</p><h2>{{ $p.process }}</h2></div>
+    <div>
+      <p class="label">{{ $p.services }}</p>
+      <h2>{{ $p.process }}</h2>
+      {{ with site.GetPage "/services" }}
+        <div class="actions"><a href="{{ .RelPermalink }}">{{ .Params.all }} →</a></div>
+      {{ end }}
+    </div>
     <ol>
       {{ range $i, $step := $p.steps }}
         <li><span class="meta">0{{ add $i 1 }}</span><div><h3>{{ index $step 0 }}</h3><p>{{ index $step 1 }}</p></div></li>
