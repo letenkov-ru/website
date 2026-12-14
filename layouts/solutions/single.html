@@ -26,6 +26,15 @@
       </section>
     {{ end }}
   {{ end }}
+  {{ with site.GetPage "/posts" }}
+    {{ $posts := . }}
+    {{ with where .RegularPages.ByDate.Reverse "Params.solution" $item.id }}
+      <section class="related">
+        <h2>{{ $posts.Title }}</h2>
+        <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }} →</a></li>{{ end }}</ul>
+      </section>
+    {{ end }}
+  {{ end }}
   <div class="actions">
     {{ partial "inquiry.html" . }}
     <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>
