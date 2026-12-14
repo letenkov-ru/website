@@ -1,6 +1,8 @@
 # v0.3.0 · каталог услуг
 
-Кандидат от 14.12.2026. Ветка feature/services-catalog. База 89d2fb5 (v0.2.0), ТЗ 0bb6353 из [PR #24](https://github.com/letenkov-ru/website/pull/24), [коммит реализации b751221256f4c89f16c150b55950683279173d6c](https://github.com/letenkov-ru/website/commit/b751221256f4c89f16c150b55950683279173d6c). [Файлы реализации](https://github.com/letenkov-ru/website/compare/0bb6353...b751221). Полный перечень с отчётом и снимками — в PR или через `git diff --name-only 0bb6353...HEAD` в ветке кандидата. Публикация не выполнялась.
+Опубликовано 14.12.2026. Аннотированный тег и [GitHub Release v0.3.0](https://github.com/letenkov-ru/website/releases/tag/v0.3.0) указывают на 61d625ba20533a63865f843ba31aa3ffaba4e43c. [Изменения от v0.2.0](https://github.com/letenkov-ru/website/compare/v0.2.0...v0.3.0).
+
+[PR #24](https://github.com/letenkov-ru/website/pull/24) с ТЗ опубликован в [сборке 6682fee](https://github.com/letenkov-ru/website/actions/runs/49281704423). [PR #25](https://github.com/letenkov-ru/website/pull/25) прошёл [CI](https://github.com/letenkov-ru/website/actions/runs/49280542526) и объединён в main. После [публикации Pages](https://github.com/letenkov-ru/website/actions/runs/49281730081) проверены 52 HTTP 200 для страниц, ещё пять для robots.txt, трёх sitemap и mark.svg, а также 88 взаимных ссылок между каталогами RU/EN.
 
 ## Проверки SRV
 
@@ -39,4 +41,4 @@ Lighthouse 13.8.0, Chrome 158 headless, стандартная мобильна�
 
 Публичный preview не создавался. Выполните `hugo server --disableFastRender` и откройте http://localhost:1313/services/. Владелец проверяет формулировки, границы услуг и ADR-0008. Ссылки mailto зависят от почтового клиента. Смена id требует совместимых переходов.
 
-Перед согласованным merge зафиксировать последний успешный SHA Pages. При регрессии подготовить отдельный revert PR, проверить возврат 36 страниц v0.2.0, ссылки на решения и отсутствие переходов в удалённый каталог. После согласования проверить обе локали и HTTPS по [плану отката](../DEPLOYMENT.md). Новые адреса услуг при откате станут недоступны.
+Последняя успешная публикация перед выпуском каталога услуг — 6682fee62d516ac0eb3cd2eeb7cbdfbbf7e08df3. При регрессии подготовить отдельный revert PR, проверить возврат 36 страниц v0.2.0, ссылки на решения и отсутствие переходов в удалённый каталог. После согласования проверить обе локали и HTTPS по [плану отката](../DEPLOYMENT.md). Новые адреса услуг при откате станут недоступны.

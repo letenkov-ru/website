@@ -4,6 +4,7 @@
   <nav>
     <a href="{{ (site.GetPage "/solutions").RelPermalink }}">{{ $p.solutions }}</a>
     <a href="{{ (site.GetPage "/services").RelPermalink }}">{{ $p.services }}</a>
+    {{ with site.GetPage "/portfolio" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
     <a href="{{ (site.GetPage "/about").RelPermalink }}">{{ $p.about }}</a>
     <a href="{{ site.Home.RelPermalink }}#contact">{{ $p.contacts }}</a>
   </nav>

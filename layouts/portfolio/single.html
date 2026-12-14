@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $labels := .Parent.Params }}
+<main class="wrap reading solution" id="content">
+  <div class="trail">
+    <a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+    <span class="meta">{{ index $labels .Params.evidence_type }}</span>
+  </div>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.result }}</p>
+  <div class="content">{{ .Content }}</div>
+  {{ if eq .Params.evidence_type "project" }}
+    {{ if not .Params.sources }}{{ errorf "portfolio: missing sources for %s" .Path }}{{ end }}
+    <section class="related">
+      <h2>{{ $labels.evidence }}</h2>
+      <ul>{{ range .Params.sources }}<li><a href="{{ .url }}">{{ .label }} ↗</a></li>{{ end }}</ul>
+    </section>
+  {{ end }}
+  <section class="related">
+    <h2>{{ $labels.next }}</h2>
+    <ul>
+      {{ range slice (printf "/solutions/%s" .Params.solution) (printf "/services/%s" .Params.service) }}
+        {{ with site.GetPage . }}
+          <li><a class="crosslink" href="{{ .RelPermalink }}">{{ .Title }} →</a></li>
+        {{ else }}
+          {{ errorf "portfolio: unknown destination %s" . }}
+        {{ end }}
+      {{ end }}
+    </ul>
+  </section>
+  <div class="actions">
+    {{ partial "inquiry.html" . }}
+    <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>
+  </div>
+</main>
+{{ end }}

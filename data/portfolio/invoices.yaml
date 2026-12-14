@@ -1,0 +1,8 @@
+orders:
+  a1: 12000
+  a2: 8500
+invoices:
+  - {number: 101, order: a1, amount: 12000}
+  - {number: 102, order: a2, amount: 8900}
+  - {number: 101, order: a1, amount: 12000}
+  - {number: 103, order: a3, amount: 4000}

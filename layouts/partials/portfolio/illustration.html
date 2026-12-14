@@ -1,0 +1,23 @@
+<svg class="work-art" viewBox="0 0 300 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  {{ if eq .File.TranslationBaseName "catalog" }}
+    {{ range slice 0 1 2 }}
+      <path d="M92 58 C150 58 150 {{ add 22 (mul . 36) }} 208 {{ add 22 (mul . 36) }}"/>
+      <rect x="208" y="{{ add 11 (mul . 36) }}" width="48" height="22" rx="6" fill="var(--bg)"/>
+    {{ end }}
+    <rect x="44" y="34" width="48" height="48" rx="9" fill="currentColor"/>
+    <path d="M57 50h22m-22 8h22m-22 8h12" stroke="var(--soft)"/>
+  {{ else if eq .File.TranslationBaseName "invoices" }}
+    {{ range slice 58 170 }}
+      <g transform="translate({{ . }} 14)">
+        <rect width="72" height="88" rx="7" fill="var(--bg)"/>
+        <path d="M15 20h22M15 34h42M15 47h42M15 67h24"/>
+      </g>
+    {{ end }}
+    <circle cx="150" cy="58" r="29" fill="currentColor"/>
+    <path d="M137 58l9 9 17-18" stroke="var(--soft)" stroke-width="4"/>
+  {{ else }}
+    {{ range $i, $w := slice 186 142 98 54 }}
+      <rect x="{{ sub 150 (div $w 2) }}" y="{{ add 12 (mul $i 25) }}" width="{{ $w }}" height="16" rx="5" fill="currentColor" fill-opacity="{{ div (add $i 1.0) 4.0 }}"/>
+    {{ end }}
+  {{ end }}
+</svg>

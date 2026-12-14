@@ -12,6 +12,7 @@
 | [0006](0006-scope-and-evidence.md) | Поэтапное развитие и достоверность | Proposed |
 | [0007](0007-solutions-section.md) | Каталог как раздел Hugo | Proposed |
 | [0008](0008-services.md) | Услуги и связи с решениями | Proposed |
+| [0009](0009-portfolio.md) | Подтверждения и демонстрации в портфолио | Proposed |
 
 ## Шаблон нового ADR
 
