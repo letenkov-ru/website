@@ -1,0 +1,27 @@
+{{ define "main" }}
+<main class="catalog band" id="content">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <div class="offers work">
+      {{ range .RegularPages.ByWeight }}
+        {{ if or (not .IsTranslated) (not (in (slice "demo" "project") .Params.evidence_type)) (not .Params.result) }}
+          {{ errorf "portfolio: check translation, evidence_type and result for %s" .Path }}
+        {{ end }}
+        {{ $kind := .Params.evidence_type }}
+        {{ range .Translations }}
+          {{ if ne .Params.evidence_type $kind }}
+            {{ errorf "portfolio: inconsistent evidence_type for %s" .Path }}
+          {{ end }}
+        {{ end }}
+        <article id="{{ .File.TranslationBaseName }}">
+          {{ partial "portfolio/illustration.html" . }}
+          <span class="meta">{{ index $.Params .Params.evidence_type }}</span>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></h2>
+          <p>{{ .Params.result }}</p>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ end }}

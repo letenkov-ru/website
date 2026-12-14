@@ -55,7 +55,7 @@ def check(base, href):
         return
     assert url.scheme == 'https' and href and href != '#', (base, href)
     if url.netloc != 'letenkov.ru':
-        assert href in external, href
+        assert href in external or href in evidence, href
         return
     target = root / unquote(url.path).lstrip('/')
     if target.is_dir():
@@ -66,6 +66,10 @@ def check(base, href):
 
 
 external = {'https://t.me/letenkov', 'https://github.com/letenkov', 'https://linkedin.com/in/letenkov'}
+evidence = {
+    'https://github.com/letenkov-ru/website/releases/tag/v0.3.0',
+    'https://github.com/letenkov-ru/website/blob/v0.3.0/scripts/check.py',
+}
 for path in root.rglob('*.html'):
     pages[path] = Page(path)
 for path, page in pages.items():
@@ -101,6 +105,9 @@ assert {'documents', 'reporting', 'knowledge', 'contracts', 'audit', 'mvp'} == s
 assert featured == [key for key in catalog if key in featured]
 slugs = ['', 'about/', 'expertise/', 'solutions/'] + [f'solutions/{key}/' for key in catalog]
 slugs += ['services/'] + [f'services/{key}/' for key in services]
+portfolio = card_ids(pages[root / 'portfolio/index.html'])
+assert {'catalog', 'funnel', 'invoices'} <= set(portfolio)
+slugs += ['portfolio/'] + [f'portfolio/{key}/' for key in portfolio]
 titles, descriptions = set(), set()
 for prefix, language in [('', 'ru'), ('en/', 'en')]:
     sitemap = ElementTree.parse(root / language / 'sitemap.xml')
@@ -131,7 +138,30 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         assert [a['href'] for a in page.select('a') if 'lang' in a] == [alternate], path
         assert '/' + prefix + 'solutions/' in urls, path
         assert '/' + prefix + 'services/' in urls, path
-        if slug in ('', 'solutions/', 'services/'):
+        assert '/' + prefix + 'portfolio/' in urls, path
+        if slug == 'portfolio/':
+            assert card_ids(page) == portfolio, path
+            targets = ['/' + prefix + slug + key + '/' for key in portfolio]
+            assert [a['href'] for a in page.select('a') if a['href'] in targets] == targets, path
+        elif slug.startswith('portfolio/'):
+            assert subjects(page) == [meta['og:title']], path
+            links = related(page)
+            assert len(links) == 2, path
+            assert links[0].startswith('/' + prefix + 'solutions/'), path
+            assert links[1].startswith('/' + prefix + 'services/'), path
+            assert links[1] in related(pages[root / links[0].lstrip('/') / 'index.html']), path
+            if language == 'en':
+                assert links == ['/en' + dest for dest in related(pages[root / slug / 'index.html'])], path
+            if slug == 'portfolio/catalog/':
+                assert evidence <= urls, path
+            elif slug == 'portfolio/invoices/':
+                assert [row['data-result'] for row in page.select('details')] == [
+                    'match', 'mismatch', 'duplicate', 'missing'], path
+            elif slug == 'portfolio/funnel/':
+                assert [(int(m['value']), int(m['max'])) for m in page.select('meter')] == [
+                    (8, 8), (6, 8), (4, 8), (2, 8)], path
+                assert len(page.select('dt')) == 8, path
+        elif slug in ('', 'solutions/', 'services/'):
             ids = {'': featured, 'solutions/': catalog, 'services/': services}[slug]
             assert card_ids(page) == ids, path
             targets = ['/' + prefix + (slug or 'solutions/') + key + '/' for key in ids]

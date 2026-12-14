@@ -1,0 +1,28 @@
+{{ $p := .Page.Params }}
+{{ $data := hugo.Data.portfolio.invoices }}
+{{ $seen := slice }}
+{{ $flagged := 0 }}
+<div class="sample">
+  {{ range $data.invoices }}
+    {{ $expected := index $data.orders .order }}
+    {{ $reason := "match" }}
+    {{ if in $seen .number }}
+      {{ $reason = "duplicate" }}
+    {{ else if not (isset $data.orders .order) }}
+      {{ $reason = "missing" }}
+    {{ else if ne .amount $expected }}
+      {{ $reason = "mismatch" }}
+    {{ end }}
+    {{ $seen = $seen | append .number }}
+    {{ if ne $reason "match" }}{{ $flagged = add $flagged 1 }}{{ end }}
+    <details data-result="{{ $reason }}">
+      <summary>{{ $p.invoice }} {{ .number }} · <strong>{{ index $p $reason }}</strong></summary>
+      <dl>
+        <dt>{{ $p.order }}</dt><dd>{{ upper .order }}</dd>
+        <dt>{{ $p.amount }}</dt><dd>{{ .amount }} ₽</dd>
+        <dt>{{ $p.expected }}</dt><dd>{{ if isset $data.orders .order }}{{ $expected }} ₽{{ else }}—{{ end }}</dd>
+      </dl>
+    </details>
+  {{ end }}
+  <p>{{ $p.flagged }} · <strong>{{ $flagged }} / {{ len $seen }}</strong></p>
+</div>

@@ -104,3 +104,19 @@ with tempfile.TemporaryDirectory() as temp:
     translation.unlink()
     build(source, 'services: missing en/sample')
     print('Service addition and seven negative tests passed')
+
+    # Keep the original catalogs valid while testing portfolio safeguards.
+    services.write_text(registry)
+    (folder / 'sample.md').unlink()
+    portfolio = source / 'content/portfolio'
+    project = portfolio / 'catalog.en.md'
+    original = project.read_text()
+    project.write_text(original.replace('sources:', 'unused:'))
+    build(source, 'portfolio: missing sources')
+    project.write_text(original.replace('evidence_type: project', 'evidence_type: demo'))
+    build(source, 'portfolio: inconsistent evidence_type')
+    project.write_text(original.replace('solution: documents', 'solution: nonexistent'))
+    build(source, 'portfolio: unknown destination')
+    project.unlink()
+    build(source, 'portfolio: check translation')
+    print('Four portfolio safeguards passed')

@@ -1,0 +1,19 @@
+{{ $p := .Page.Params }}
+{{ $deals := hugo.Data.portfolio.deals }}
+<div class="sample">
+  {{ range $i, $label := $p.stages }}
+    {{ $count := len (where $deals "stage" "ge" (add $i 1)) }}
+    <div class="stage">
+      <span>{{ $label }}</span><strong>{{ $count }} / {{ len $deals }}</strong>
+      <meter aria-hidden="true" min="0" max="{{ len $deals }}" value="{{ $count }}"></meter>
+    </div>
+  {{ end }}
+  <details>
+    <summary>{{ $p.records }}</summary>
+    <dl>
+      {{ range $deals }}
+        <dt>{{ .id }}</dt><dd>{{ index $p.stages (sub .stage 1) }} · {{ index $p .status }}</dd>
+      {{ end }}
+    </dl>
+  </details>
+</div>

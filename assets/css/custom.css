@@ -93,3 +93,21 @@ footer {padding-bottom:30px}
 .related h2 {font-size:clamp(23px,2.1vw,30px);margin-bottom:14px}
 .related ul {display:flex;flex-wrap:wrap;gap:4px 24px}
 .crosslink {color:var(--accent);font-weight:600;gap:8px}
+.work-art {width:100%;margin-bottom:26px;color:var(--accent);background:var(--soft);border-radius:10px}
+.work article p {margin-bottom:0}
+.work .meta {font-size:12px;letter-spacing:.04em}
+.sample {background:var(--soft);padding:clamp(16px,3vw,28px);border-radius:16px;margin-block:28px}
+.sample details {border-top:1px solid var(--line)}
+.sample details:first-child {border:0}
+.sample summary {cursor:pointer;padding:14px 0}
+.sample dl,.stage {display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+.sample dl {margin:0 0 16px}
+.sample dd {margin:0;text-align:right}
+.stage {margin-bottom:18px}
+.stage meter {grid-column:1/-1;width:100%;height:14px;border:0;background:var(--line);border-radius:8px}
+.stage meter::-webkit-meter-bar {background:var(--line);border:0}
+.stage meter::-webkit-meter-optimum-value {background:var(--accent)}
+.stage meter::-moz-meter-bar {background:var(--accent)}
+@media(max-width:450px){
+  header nav {font-size:clamp(12px,3.55vw,14px);gap:3px}
+}

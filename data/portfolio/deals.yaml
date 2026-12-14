@@ -1,0 +1,8 @@
+- {id: D01, stage: 4, status: won}
+- {id: D02, stage: 2, status: open}
+- {id: D03, stage: 1, status: lost}
+- {id: D04, stage: 3, status: open}
+- {id: D05, stage: 2, status: lost}
+- {id: D06, stage: 1, status: open}
+- {id: D07, stage: 4, status: won}
+- {id: D08, stage: 3, status: lost}
