@@ -18,11 +18,12 @@ hugo server --disableFastRender
 ```sh
 out=$(mktemp -d)
 hugo --gc --minify --destination "$out" && python3 scripts/check.py "$out"
+python3 scripts/test_catalog.py
 ```
 
 ## Изменения
 
-Следующий этап описан в [ТЗ на каталог v0.2.0](docs/CATALOG-0.2.0.md).
+Кандидат v0.2.0 добавляет [каталог](docs/CATALOG-0.2.0.md) из 14 пар страниц. Локально откройте http://localhost:1313/solutions/ и http://localhost:1313/en/solutions/. [Результаты и снимки](docs/RELEASE-0.2.0.md).
 
 - [Руководство владельца](USER_GUIDE.md) описывает тексты, контакты и каталог.
 - [Архитектура](ARCHITECTURE.md) и [ADR](docs/adr/README.md) фиксируют устройство сайта.

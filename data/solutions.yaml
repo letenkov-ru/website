@@ -1,5 +1,6 @@
 - id: documents
   weight: 10
+  featured: true
   status: concept
   ru:
     title: Документооборот
@@ -11,6 +12,7 @@
     offer: Extract the fields and match them against orders so staff can focus on discrepancies.
 - id: reporting
   weight: 20
+  featured: true
   status: concept
   ru:
     title: Управленческая аналитика
@@ -22,6 +24,7 @@
     offer: Agree on definitions and combine data in a single report so managers can trace each figure to its source.
 - id: knowledge
   weight: 30
+  featured: true
   status: concept
   ru:
     title: База знаний
@@ -33,6 +36,7 @@
     offer: Introduce a single search that respects access permissions and takes staff to the current source.
 - id: contracts
   weight: 40
+  featured: true
   status: concept
   ru:
     title: Анализ договоров
@@ -44,6 +48,7 @@
     offer: Use AI to flag possible discrepancies and point to relevant clauses. A specialist makes the final decision.
 - id: audit
   weight: 50
+  featured: true
   status: service
   ru:
     title: Аудит ИТ
@@ -55,6 +60,7 @@
     offer: I review infrastructure and spending to give you a risk register and priorities for your next budget.
 - id: mvp
   weight: 60
+  featured: true
   status: service
   ru:
     title: Разработка MVP
@@ -64,3 +70,99 @@
     title: MVP development
     problem: Will customers use your proposed product?
     offer: I build one core workflow so you can test demand before investing in the full product.
+- id: assistant
+  weight: 70
+  featured: false
+  status: concept
+  ru:
+    title: Корпоративный ИИ-ассистент
+    problem: Новички задают наставникам одни и те же вопросы.
+    offer: Помощник подготовит ответ со ссылкой на инструкцию и передаст спорные вопросы наставнику.
+  en:
+    title: Internal AI assistant
+    problem: New hires ask mentors the same questions repeatedly.
+    offer: An assistant could draft answers with links to instructions and refer ambiguous questions to a mentor.
+- id: correspondence
+  weight: 80
+  featured: false
+  status: concept
+  ru:
+    title: Деловая переписка
+    problem: Сроки и обещания теряются в длинных цепочках писем.
+    offer: Соберём договорённости в одном списке, чтобы руководитель мог сверить каждую с исходным письмом.
+  en:
+    title: Business correspondence
+    problem: Deadlines and commitments get buried in long email threads.
+    offer: Collect commitments in one list so managers can check each one against the original message.
+- id: support
+  weight: 90
+  featured: false
+  status: concept
+  ru:
+    title: Клиентский сервис
+    problem: Срочные обращения ждут в общей очереди.
+    offer: Предлагаю сортировать запросы по теме и срочности, чтобы сложные случаи сразу попадали к специалисту.
+  en:
+    title: Customer support
+    problem: Urgent requests wait in a shared queue.
+    offer: Route requests by topic and urgency so complex cases reach a specialist sooner.
+- id: sales
+  weight: 100
+  featured: false
+  status: concept
+  ru:
+    title: Аналитика продаж
+    problem: По итоговой выручке сложно понять, где уходят покупатели.
+    offer: Сравним переходы между этапами сделки, чтобы выбрать участок воронки для улучшения.
+  en:
+    title: Sales analytics
+    problem: Revenue alone tells you little about where buyers drop out.
+    offer: Compare progress between deal stages to decide which part of the sales funnel to improve.
+- id: integration
+  weight: 110
+  featured: false
+  status: service
+  ru:
+    title: Интеграция систем
+    problem: Заказы из CRM приходится повторно вводить в учётную систему.
+    offer: Настрою обмен и сверку, чтобы команда видела пропущенные заказы и могла исправить ошибки.
+  en:
+    title: Systems integration
+    problem: Staff retype CRM orders into the accounting system.
+    offer: I set up data exchange and reconciliation so your team can find missing orders and resolve errors.
+- id: projects
+  weight: 120
+  featured: false
+  status: concept
+  ru:
+    title: Контроль проектов
+    problem: О задержке этапа руководитель узнаёт только на совещании.
+    offer: Объединим сроки и ответственных в реестре, который покажет, где нужен пересмотр плана.
+  en:
+    title: Project oversight
+    problem: Managers only learn of missed milestones at the next meeting.
+    offer: Bring deadlines and owners into a register that highlights where the plan needs attention.
+- id: ai-access
+  weight: 130
+  featured: false
+  status: concept
+  ru:
+    title: Безопасное использование ИИ
+    problem: Команде неясно, какие данные можно передавать ИИ.
+    offer: Опишем разрешённые сценарии и проверим ограничения доступа до подключения рабочих источников.
+  en:
+    title: AI access controls
+    problem: Staff are unsure which data they can share with AI tools.
+    offer: Define permitted uses and test access restrictions before connecting live sources.
+- id: operations
+  weight: 140
+  featured: false
+  status: concept
+  ru:
+    title: Автоматизация эксплуатации
+    problem: Дежурные каждый раз вручную собирают сведения о сбое.
+    offer: Предлагаю собирать диагностику по событию, чтобы инженер сразу видел контекст инцидента.
+  en:
+    title: IT operations automation
+    problem: On-call engineers collect the same evidence by hand for every outage.
+    offer: Trigger diagnostic collection on an alert so engineers can see the incident context immediately.

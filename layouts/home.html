@@ -17,17 +17,10 @@
     <div class="wrap">
       <p class="label">{{ $p.solutions }}</p>
       <h2>{{ $p.catalog }}</h2>
-      <div class="offers">
-        {{ range $i, $item := sort hugo.Data.solutions "weight" }}
-          {{ $copy := index $item site.Language.Lang }}
-          <article id="{{ $item.id }}">
-            <div class="meta">{{ printf "%02d" (add $i 1) }} / {{ T $item.status }}</div>
-            <h3>{{ $copy.title }}</h3>
-            <p>{{ $copy.problem }} {{ $copy.offer }}</p>
-            <a href="mailto:{{ site.Params.author.email }}?subject={{ $copy.title }}" aria-label="{{ $p.ask }} — {{ $copy.title }}">{{ $p.ask }} ↗</a>
-          </article>
-        {{ end }}
-      </div>
+      {{ partial "offers.html" . }}
+      {{ with site.GetPage "/solutions" }}
+        <div class="actions"><a href="{{ .RelPermalink }}">{{ .Params.all }} →</a></div>
+      {{ end }}
     </div>
   </section>
   <section class="wrap split" id="services">
