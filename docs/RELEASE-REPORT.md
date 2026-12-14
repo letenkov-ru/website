@@ -1,6 +1,8 @@
-# v0.1.0 · кандидат на проверку владельцем
+# v0.1.0 · опубликовано 14 декабря 2026 года
 
-14 декабря 2026 года. База main 566d1aa14a87f3d14d9e25541e672881b3e7f45d. Ветка feature/fde-landing. Точный SHA доступен в [истории ветки](https://github.com/letenkov-ru/website/commits/feature/fde-landing) и в PR. Merge, публикация, изменения DNS и Pages не выполнялись.
+[PR #19](https://github.com/letenkov-ru/website/pull/19) из feature/fde-landing (59e76df) прошёл [проверку CI](https://github.com/letenkov-ru/website/actions/runs/49252045777) и объединён в main по согласованию владельца. [GitHub Pages](https://github.com/letenkov-ru/website/actions/runs/49253418185) успешно опубликовал e7db60593fad229ebfc6f1435b662bf479db44e0. Этому коммиту соответствуют аннотированный тег и [GitHub Release v0.1.0](https://github.com/letenkov-ru/website/releases/tag/v0.1.0).
+
+После публикации проверены по HTTPS обе главные, About и Expertise на обоих языках, sitemap.xml и robots.txt. Все восемь адресов вернули HTTP 200, заголовки шести страниц соответствовали релизу.
 
 ## Результат
 
@@ -32,11 +34,30 @@
 
 ## Ограничения и передача
 
-Lighthouse, полный аудит WCAG, Safari и реальные телефоны — NOT RUN. Проверки Chrome выполнены на локальном HTTP-сервере с эмуляцией ширины. HTTP 200 не удостоверяет владельца профиля. Открытие mailto зависит от настроенного почтового клиента. Владелец перед выпуском подтверждает тексты, контакты, права на материалы, формат FDE и результаты CI. Внутренние проекты каталога и портфолио в публичный репозиторий не включены.
+Полный аудит WCAG, Safari и реальные телефоны — NOT RUN. Проверки Chrome выполнены на локальном HTTP-сервере с эмуляцией ширины. HTTP 200 не удостоверяет владельца профиля. Открытие mailto зависит от настроенного почтового клиента. Внутренние проекты каталога и портфолио в публичный репозиторий не включены.
 
-Перед merge зафиксировать последний успешный SHA Pages по Actions. Текущий production SHA не установлен. При регрессии подготовить отдельный PR с revert объединённого изменения, повторить сборку, согласовать merge, проверить обе локали и HTTPS по [плану отката](../DEPLOYMENT.md).
+Предыдущая успешная [сборка Pages](https://github.com/letenkov-ru/website/actions/runs/30888021218) соответствует 566d1aa14a87f3d14d9e25541e672881b3e7f45d. При регрессии подготовить отдельный PR с revert объединённого изменения, повторить сборку, согласовать merge, проверить обе локали и HTTPS по [плану отката](../DEPLOYMENT.md).
 
-## Изменённые файлы
+## Контроль после выпуска · 14.12.2026
+
+Lighthouse 13.8.0, Chrome 158 headless, стандартная мобильная эмуляция, один запуск для каждого URL. Пример повторения с установленным Lighthouse той же версии — `lighthouse https://letenkov.ru/ --chrome-flags="--headless" --only-categories=performance,accessibility,seo`.
+
+| URL | Performance | Accessibility | SEO | FCP / LCP | CLS | TBT |
+|---|---:|---:|---:|---|---:|---:|
+| https://letenkov.ru/ | 100 | 100 | 100 | 1,1 / 1,1 с | 0 | 0 мс |
+| https://letenkov.ru/en/ | 100 | 100 | 100 | 0,9 / 0,9 с | 0 | 0 мс |
+
+Оба замера выше ориентиров TESTING.md. Это лабораторные показатели. Возможная экономия по оценке Lighthouse — 16 КиБ при улучшении кеширования и 60–70 мс при сокращении блокировки отрисовки. Перед изменением стилей стоит повторить замеры на каталоге.
+
+### Renovate
+
+- [#16](https://github.com/letenkov-ru/website/pull/16) обновляет Go в обоих workflow до 1.27. [CI прошёл](https://github.com/letenkov-ru/website/actions/runs/49253580298). Директива go.mod остаётся 1.21.
+- [#17](https://github.com/letenkov-ru/website/pull/17) обновляет Hugo в обоих workflow до 0.172.2. [CI прошёл](https://github.com/letenkov-ru/website/actions/runs/49253595958). При принятии сверить версии в README и DEPLOYMENT.
+- [#18](https://github.com/letenkov-ru/website/pull/18) на 8198c63 меняет Hextra на 0.13.0. На момент проверки у PR отсутствовал результат CI. В копии v0.1.0 с go.mod и go.sum из PR чистая сборка Hugo 0.164.0 без GitInfo и scripts/check.py прошли. Hugo дописал хеш архива модуля в go.sum. До merge включить хеш в PR, проверить CI, обе темы и переключатель с локальными partials.
+
+Изменения зависимостей рассматриваются отдельно. Ни один из этих PR в v0.1.0 не входит.
+
+## Изменённые файлы в PR #19
 
 ```text
 .github/workflows/check.yaml

@@ -1,6 +1,6 @@
 # letenkov.ru
 
-Двуязычный сайт независимого инженера Евгения Летенкова. Кандидат v0.1.0 включает коммерческую главную, профиль и инженерную экспертизу. Сайт собирается Hugo Modules с [Hextra](https://github.com/imfing/hextra) v0.12.3.
+Двуязычный сайт независимого инженера Евгения Летенкова. [Релиз v0.1.0](https://github.com/letenkov-ru/website/releases/tag/v0.1.0) включает коммерческую главную, профиль и инженерную экспертизу. Сайт собирается Hugo Modules с [Hextra](https://github.com/imfing/hextra) v0.12.3.
 
 ## Запуск
 
@@ -21,6 +21,8 @@ hugo --gc --minify --destination "$out" && python3 scripts/check.py "$out"
 ```
 
 ## Изменения
+
+Следующий этап описан в [ТЗ на каталог v0.2.0](docs/CATALOG-0.2.0.md).
 
 - [Руководство владельца](USER_GUIDE.md) описывает тексты, контакты и каталог.
 - [Архитектура](ARCHITECTURE.md) и [ADR](docs/adr/README.md) фиксируют устройство сайта.
