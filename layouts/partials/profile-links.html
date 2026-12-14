@@ -1,0 +1,6 @@
+<div class="actions">
+  {{ range slice "expertise" "about" }}
+    {{ with site.GetPage . }}{{ if ne . $ }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}{{ end }}
+  {{ end }}
+  {{ if not .IsHome }}<a href="#contact">{{ site.Home.Params.contacts }} ↓</a>{{ end }}
+</div>

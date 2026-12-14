@@ -3,7 +3,7 @@ baseURL: "https://letenkov.ru/"
 title: Евгений Летенков
 enableRobotsTXT: true
 enableGitInfo: true
-hasCJKLanguage: true
+disableKinds: [taxonomy, term]
 outputs:
   home: [HTML]
   page: [HTML]
@@ -13,16 +13,16 @@ languages:
   ru:
     label: Русский
     weight: 1
-    title: Евгений Летенков — Platform Engineering, DevOps и Data Platform
+    title: Евгений Летенков — инженерный консалтинг и автоматизация
     params:
-      description: "Евгений Летенков — эксперт по Platform Engineering, DevOps, Kubernetes и Data Platform."
+      description: "Автоматизация процессов, интеграция систем и аналитика для бизнеса. От диагностики до внедрения и передачи решения команде."
       authorName: "Евгений Летенков"
   en:
     label: English
     weight: 2
-    title: Evgeny Letenkov — Platform Engineering, DevOps & Data Platform Architect
+    title: Evgeny Letenkov — engineering consulting and automation
     params:
-      description: "Evgeny Letenkov — Platform Engineering, DevOps, Kubernetes and Data Platform expert."
+      description: "Process automation, systems integration and analytics for business. From discovery to implementation and handover."
       authorName: "Evgeny Letenkov"
 module:
   imports:
@@ -33,14 +33,9 @@ markup:
       unsafe: true
   highlight:
     noClasses: false
-menu:
-  main:
-    - identifier: about
-      name: "About"
-      pageRef: "/about"
-      weight: 1
+
 params:
-  description: "Евгений Летенков — эксперт по Platform Engineering, DevOps, Kubernetes и Data Platform."
+  description: "Автоматизация процессов, интеграция систем и аналитика для бизнеса. От диагностики до внедрения и передачи решения команде."
   author:
     name: "Евгений Летенков"
     givenName: "Евгений"
@@ -48,9 +43,10 @@ params:
     alternateNames:
       - "Evgeny Letenkov"
       - "Eugene Letenkov"
-    jobTitle: "Platform Engineering and DevOps Expert"
-    image: "/images/evgeny-letenkov.jpg"
-    linkedin: "https://www.linkedin.com/in/letenkov"
+    jobTitle: "Independent Engineer and Technology Consultant"
+    email: eugene@letenkov.ru
+    telegram: https://t.me/letenkov
+    linkedin: "https://linkedin.com/in/letenkov"
     github: "https://github.com/letenkov"
     knowsAbout:
       - "Platform Engineering"
@@ -69,36 +65,7 @@ params:
       - "Apache Spark"
       - "Trino"
       - "Linux"
-  navbar:
-    displayTitle: true
-    displayLogo: false
   theme:
-    # light | dark | system
     default: system
-    displayToggle: true
-  footer:
-    displayCopyright: true
-    displayPoweredBy: false
-    width: normal
-  displayUpdatedDate: true
-  dateFormat: "2 January 2006"
   search:
     enable: false
-    type: flexsearch
-    flexsearch:
-      # index page by: content | summary | heading | title
-      index: content
-      # full | forward | reverse | strict
-      # https://github.com/nextapps-de/flexsearch/#tokenizer-prefix-search
-      tokenize: forward
-  editURL:
-    enable: true
-    base: "https://github.com/letenkov-ru/website/edit/main/content"
-  blog:
-    list:
-      displayTags: true
-      # date | lastmod | publishDate | title | weight
-      sortBy: date
-      sortOrder: desc # or "asc"
-    article:
-      displayPagination: true

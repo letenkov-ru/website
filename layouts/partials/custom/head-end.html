@@ -34,3 +34,6 @@
 {{ $schema | jsonify | safeJS }}
 </script>
 {{- end -}}
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end }}

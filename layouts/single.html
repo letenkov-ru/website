@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main id="content" class="wrap reading">
+  <h1>{{ .Title }}</h1>
+  {{ partial "profile-links.html" . }}
+  <div class="content">{{ .Content }}</div>
+</main>
+{{ end }}

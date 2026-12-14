@@ -1,0 +1,66 @@
+- id: documents
+  weight: 10
+  status: concept
+  ru:
+    title: Документооборот
+    problem: Бухгалтерия переносит данные из счетов вручную.
+    offer: Предлагаю извлекать реквизиты и сверять их с заказом. Сотрудник сможет сосредоточиться на расхождениях.
+  en:
+    title: Document workflows
+    problem: Accounting staff retype invoice details by hand.
+    offer: Extract the fields and match them against orders so staff can focus on discrepancies.
+- id: reporting
+  weight: 20
+  status: concept
+  ru:
+    title: Управленческая аналитика
+    problem: Отделы считают выручку по-разному.
+    offer: Согласуем правила расчёта и объединим данные в одном отчёте. Руководитель увидит, откуда взялась каждая цифра.
+  en:
+    title: Management reporting
+    problem: Departments calculate revenue differently.
+    offer: Agree on definitions and combine data in a single report so managers can trace each figure to its source.
+- id: knowledge
+  weight: 30
+  status: concept
+  ru:
+    title: База знаний
+    problem: Сотрудники ищут инструкции в чатах и общих папках.
+    offer: Предлагаю единый поиск с учётом прав доступа. Команда сможет перейти к актуальному первоисточнику.
+  en:
+    title: Knowledge base
+    problem: Staff hunt through chats and shared folders for instructions.
+    offer: Introduce a single search that respects access permissions and takes staff to the current source.
+- id: contracts
+  weight: 40
+  status: concept
+  ru:
+    title: Анализ договоров
+    problem: При сверке версий легко пропустить изменение срока.
+    offer: ИИ отметит возможные расхождения и покажет пункты для проверки. Решение останется за специалистом.
+  en:
+    title: Contract review
+    problem: It is easy to miss a revised deadline between drafts.
+    offer: Use AI to flag possible discrepancies and point to relevant clauses. A specialist makes the final decision.
+- id: audit
+  weight: 50
+  status: service
+  ru:
+    title: Аудит ИТ
+    problem: Расходы растут, а причины сбоев остаются неясными.
+    offer: Проверю инфраструктуру и затраты. Вы получите список рисков и приоритеты для следующего бюджета.
+  en:
+    title: IT audit
+    problem: Costs rise while the causes of outages remain unclear.
+    offer: I review infrastructure and spending to give you a risk register and priorities for your next budget.
+- id: mvp
+  weight: 60
+  status: service
+  ru:
+    title: Разработка MVP
+    problem: Неясно, будут ли клиенты пользоваться новым продуктом.
+    offer: Реализую один ключевой сценарий. Вы сможете проверить спрос до вложений в полную версию.
+  en:
+    title: MVP development
+    problem: Will customers use your proposed product?
+    offer: I build one core workflow so you can test demand before investing in the full product.

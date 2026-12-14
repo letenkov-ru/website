@@ -1,0 +1,23 @@
+{{ $p := site.Home.Params }}
+<header class="wrap">
+  <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="/mark.svg" alt="" width="34" height="34">{{ site.Params.authorName }}</a>
+  <nav>
+    <a href="{{ site.Home.RelPermalink }}#solutions">{{ $p.solutions }}</a>
+    <a href="{{ site.Home.RelPermalink }}#services">{{ $p.services }}</a>
+    <a href="{{ (site.GetPage "/about").RelPermalink }}">{{ $p.about }}</a>
+    <a href="{{ site.Home.RelPermalink }}#contact">{{ $p.contacts }}</a>
+  </nav>
+  <div class="tools">
+    {{ range .Translations }}<a lang="{{ .Language.Lang }}" href="{{ .RelPermalink }}">{{ upper .Language.Lang }}</a>{{ end }}
+    <button hidden type="button" aria-label="{{ T "changeTheme" }}">◐</button>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector('.tools button');
+  toggle.hidden = false;
+  toggle.onclick = () => {
+    const theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    setTheme(theme);
+    localStorage.setItem('color-theme', theme);
+  };
+</script>
