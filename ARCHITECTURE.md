@@ -62,3 +62,7 @@ flowchart LR
 В каждой локали доступны главная, about и expertise. Профиль описывает подход, expertise сохраняет материал исходной главной. Страницы используют baseof, head, Markdown и инициализацию темы Hextra. Локальные home и single задают композицию, partials отвечают за шапку, контакты и связи страниц. assets/css/custom.css входит в сборку Hextra. Статический знак лежит в static/mark.svg, схема слоёв встроена в HTML.
 
 Отказ от боковой панели потребовал отключить набор скриптов виджетов через layouts/partials/scripts/core.html. Иначе menu.js обращается к отсутствующему элементу. Перед добавлением виджетов проверить необходимые модули. Выбор темы сохраняется в localStorage. Без JS доступно чтение, переходы и контакты.
+
+## Каталог v0.2.0
+
+Раздел content/solutions соответствует [ADR-0007](docs/adr/0007-solutions-section.md). Hugo строит обе локали из Markdown. layouts/partials/solutions.html сверяет данные и страницы раздельно для каждого языка. Общий partial offers.html выводит список целиком или фильтрует featured на главной. layouts/solutions/list.html и single.html используют существующее оформление Hextra. Адрес карточки берётся из RelPermalink, а тема письма из локализованного Title. У раздела включён только HTML.

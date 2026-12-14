@@ -1,0 +1,16 @@
+{{ $items := partialCached "solutions.html" . site.Language.Lang }}
+{{ if .IsHome }}{{ $items = where $items "featured" true }}{{ end }}
+<div class="offers">
+  {{ range $i, $item := $items }}
+    {{ $copy := index $item site.Language.Lang }}
+    {{ $page := site.GetPage (printf "/solutions/%s" $item.id) }}
+    <article id="{{ $item.id }}">
+      <div class="meta">{{ printf "%02d" (add $i 1) }} / {{ T $item.status }}</div>
+      {{ if $.IsHome }}<h3>{{ else }}<h2>{{ end }}
+        <a href="{{ $page.RelPermalink }}">{{ $copy.title }} <span aria-hidden="true">→</span></a>
+      {{ if $.IsHome }}</h3>{{ else }}</h2>{{ end }}
+      <p>{{ $copy.problem }} {{ $copy.offer }}</p>
+      {{ partial "inquiry.html" $page }}
+    </article>
+  {{ end }}
+</div>

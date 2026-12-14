@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $items := partialCached "solutions.html" . site.Language.Lang }}
+{{ $item := index (where $items "id" .File.TranslationBaseName) 0 }}
+{{ $copy := index $item site.Language.Lang }}
+<main class="wrap reading solution" id="content">
+  <div class="trail">
+    <a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Params.all }}</a>
+    <span class="meta">{{ T $item.status }}</span>
+  </div>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ $copy.problem }} {{ $copy.offer }}</p>
+  <div class="content">{{ .Content }}</div>
+  <div class="actions">
+    {{ partial "inquiry.html" . }}
+    <a href="{{ site.Params.author.telegram }}">Telegram ↗</a>
+  </div>
+</main>
+{{ end }}

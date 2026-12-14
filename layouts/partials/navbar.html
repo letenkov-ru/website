@@ -2,7 +2,7 @@
 <header class="wrap">
   <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="/mark.svg" alt="" width="34" height="34">{{ site.Params.authorName }}</a>
   <nav>
-    <a href="{{ site.Home.RelPermalink }}#solutions">{{ $p.solutions }}</a>
+    <a href="{{ (site.GetPage "/solutions").RelPermalink }}">{{ $p.solutions }}</a>
     <a href="{{ site.Home.RelPermalink }}#services">{{ $p.services }}</a>
     <a href="{{ (site.GetPage "/about").RelPermalink }}">{{ $p.about }}</a>
     <a href="{{ site.Home.RelPermalink }}#contact">{{ $p.contacts }}</a>

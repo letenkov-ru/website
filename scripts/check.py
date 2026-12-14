@@ -3,7 +3,7 @@ import json
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 root = Path(sys.argv[1])
@@ -14,6 +14,9 @@ pages = {}
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
+        self.path = path
+        self.title = ''
+        self.in_title = False
         self.tags = []
         self.ids = set()
         self.schema = []
@@ -21,16 +24,23 @@ class Page(HTMLParser):
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        self.in_title = tag == 'title'
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
         if 'id' in attrs:
-            assert attrs['id'] not in self.ids, (path, attrs['id'])
+            assert attrs['id'] not in self.ids, (self.path, attrs['id'])
             self.ids.add(attrs['id'])
-        assert tag != 'form', path
+        assert tag != 'form', self.path
         if tag == 'script':
-            assert attrs.get('src', '/').startswith('/') and not attrs.get('src', '').startswith('//'), path
+            assert attrs.get('src', '/').startswith('/') and not attrs.get('src', '').startswith('//'), self.path
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
 
     def handle_data(self, data):
+        if self.in_title:
+            self.title += data.strip()
         if self.tags and self.tags[-1][1].get('type') == 'application/ld+json':
             self.schema.append(json.loads(data))
 
@@ -69,11 +79,32 @@ for name in ('sitemap.xml', 'ru/sitemap.xml', 'en/sitemap.xml'):
     for node in ElementTree.parse(root / name).findall('.//{*}loc'):
         check('/', node.text)
 
+def card_ids(page):
+    return [card['id'] for card in page.select('article')]
+
+
+def subjects(page):
+    return [parse_qs(urlsplit(a['href']).query)['subject'][0]
+            for a in page.select('a') if a.get('class') == 'inquiry']
+
+
+catalog = card_ids(pages[root / 'solutions/index.html'])
+featured = card_ids(pages[root / 'index.html'])
+assert len(catalog) >= 14 and len(featured) == 6
+assert {'documents', 'reporting', 'knowledge', 'contracts', 'audit', 'mvp'} == set(featured)
+assert featured == [key for key in catalog if key in featured]
+slugs = ['', 'about/', 'expertise/', 'solutions/'] + [f'solutions/{key}/' for key in catalog]
+titles, descriptions = set(), set()
 for prefix, language in [('', 'ru'), ('en/', 'en')]:
-    for slug in ('', 'about/', 'expertise/'):
+    sitemap = ElementTree.parse(root / language / 'sitemap.xml')
+    locations = {node.text for node in sitemap.findall('.//{*}loc')}
+    for slug in slugs:
         path = root / prefix / slug / 'index.html'
         page = pages[path]
         url = origin + '/' + prefix + slug
+        assert url in locations, url
+        assert page.title and page.title not in titles, path
+        titles.add(page.title)
         assert page.select('html')[0]['lang'] == language
         assert len(page.select('h1')) == len(page.select('title')) == 1, path
         links = page.select('link')
@@ -83,11 +114,26 @@ for prefix, language in [('', 'ru'), ('en/', 'en')]:
         meta = {x.get('property', x.get('name')): x.get('content') for x in page.select('meta')}
         assert meta['og:url'] == url and meta['og:title'].strip()
         assert meta['description'] == meta['og:description'].strip() != ''
+        assert meta['description'] not in descriptions, path
+        descriptions.add(meta['description'])
         person, = page.schema
         assert person['@type'] == 'Person' and person['name'] and 'image' not in person
         urls = {x['href'] for x in page.select('a')}
         assert external <= urls and 'mailto:eugene@letenkov.ru' in urls
-        if not slug:
-            assert len(page.select('article')) >= 4
-            assert len([u for u in urls if '?subject=' in u]) == len(page.select('article'))
-print(f'Checked {len(pages)} HTML files and three sitemaps')
+        alternate = ('/' if prefix else '/en/') + slug
+        assert [a['href'] for a in page.select('a') if 'lang' in a] == [alternate], path
+        assert '/' + prefix + 'solutions/' in urls, path
+        if slug in ('', 'solutions/'):
+            ids = catalog if slug else featured
+            assert card_ids(page) == ids, path
+            targets = ['/' + prefix + 'solutions/' + key + '/' for key in ids]
+            assert [a['href'] for a in page.select('a') if a['href'] in targets] == targets, path
+            assert subjects(page) == [subjects(pages[root / target.lstrip('/') / 'index.html'])[0]
+                                      for target in targets], path
+            if not slug:
+                assert {'solutions', 'services', 'contact'} <= page.ids
+        elif slug.startswith('solutions/'):
+            assert subjects(page) == [meta['og:title']], path
+            assert len(page.select('h2')) >= 6, path  # Five sections and the footer.
+assert (root / 'ru/index.html') in pages
+print(f'Checked {len(titles)} content pages, {len(pages)} HTML files and three sitemaps')

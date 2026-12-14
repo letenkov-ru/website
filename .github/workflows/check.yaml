@@ -20,3 +20,4 @@ jobs:
           extended: true
       - run: hugo --gc --minify
       - run: python3 scripts/check.py public
+      - run: python3 scripts/test_catalog.py

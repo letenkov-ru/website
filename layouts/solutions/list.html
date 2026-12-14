@@ -1,0 +1,9 @@
+{{ define "main" }}
+<main class="catalog band" id="content">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ partial "offers.html" . }}
+  </div>
+</main>
+{{ end }}

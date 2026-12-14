@@ -76,3 +76,13 @@ footer {padding-bottom:30px}
   * {transition:none!important;animation:none!important}
 }
 .split .meta {flex:none}
+.catalog > .wrap > p,.lead {font-size:clamp(18px,1.4vw,20px)}
+.offers :is(h2,h3) {font-size:24px;line-height:1.25;letter-spacing:-.03em;margin:16px 0 12px}
+.offers :is(h2,h3) a {display:inline;color:var(--ink)}
+.offers :is(h2,h3) span {color:var(--accent);white-space:nowrap}
+.trail {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.trail a {color:var(--accent);font-weight:600}
+.solution h1 {font-size:clamp(30px,4.2vw,56px)}
+.solution .lead {border-bottom:1px solid var(--line);padding-bottom:32px}
+.solution .content h2 {font-size:clamp(23px,2.1vw,30px);margin:32px 0 12px}
+.solution .inquiry {padding:12px 22px;background:var(--accent);color:var(--on);border-radius:9px}

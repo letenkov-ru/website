@@ -1,0 +1,33 @@
+{{/* Run once per locale. Verify the catalog before rendering any cards. */}}
+{{ $items := sort hugo.Data.solutions "weight" }}
+{{ $seen := newScratch }}
+{{ $section := site.GetPage "/solutions" }}
+{{ if ne (len $section.RegularPages) (len $items) }}
+  {{ errorf "solutions: page count differs from data in %s" site.Language.Lang }}
+{{ end }}
+{{ range $items }}
+  {{ $id := .id }}
+  {{ if or (not (findRE "^[a-z0-9]+(-[a-z0-9]+)*$" $id)) ($seen.Get $id) }}
+    {{ errorf "solutions: invalid or duplicate id %q" $id }}
+  {{ end }}
+  {{ $seen.Set $id true }}
+  {{ $knownStatus := in (slice "concept" "service") .status }}
+  {{ $numericWeight := in (slice "int" "int64" "uint64" "float64") (printf "%T" .weight) }}
+  {{ if or (not $knownStatus) (not $numericWeight) (ne (printf "%T" .featured) "bool") }}
+    {{ errorf "solutions: check status, featured and weight for %s" $id }}
+  {{ end }}
+  {{ $copy := index . site.Language.Lang }}
+  {{ range $key := slice "title" "problem" "offer" }}
+    {{ if not (strings.TrimSpace (default "" (index $copy $key))) }}
+      {{ errorf "solutions: empty %s in %s/%s" $key site.Language.Lang $id }}
+    {{ end }}
+  {{ end }}
+  {{ with site.GetPage (printf "/solutions/%s" $id) }}
+    {{ if or (ne .Title $copy.title) (not (strings.TrimSpace .Description)) (not (strings.TrimSpace .RawContent)) (not .IsTranslated) }}
+      {{ errorf "solutions: check title, description, body and translation of %s" .Path }}
+    {{ end }}
+  {{ else }}
+    {{ errorf "solutions: missing %s/%s" site.Language.Lang $id }}
+  {{ end }}
+{{ end }}
+{{ return $items }}
