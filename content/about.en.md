@@ -1,6 +1,6 @@
 ---
 title: About Me
-type: about
+description: How I make engineering decisions, validate architecture and share knowledge with teams.
 ---
 
 I am an engineer with more than 20 years of experience in IT. Over that time, I have worked with software, networks, infrastructure, automation, distributed systems, and data platforms.
@@ -116,7 +116,4 @@ A meaningful result is achieved when:
 
 In the long term, I want to create not only infrastructure, but also technology products and platforms used by many people—systems that continue to deliver value without requiring my constant involvement.
 
-> [!NOTE]
-> Details of commercial projects and internal infrastructure are intentionally not published. In public materials, I describe general engineering principles, approaches, and conclusions without disclosing confidential information.
-
-Technical notes and engineering materials are available in the [Articles](/en/posts/) section and on [GitHub](https://github.com/letenkov).
+Details of commercial projects and internal infrastructure are intentionally not published. In public materials, I describe general engineering principles, approaches, and conclusions without disclosing confidential information.

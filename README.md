@@ -1,52 +1,29 @@
-# Letenkov.ru
+# letenkov.ru
 
-Дизайн сайта построен на [Hugo](https://gohugo.io) и теме [Hextra](https://github.com/letenkov-ru/hextra).
+Двуязычный сайт независимого инженера Евгения Летенкова. Кандидат v0.1.0 включает коммерческую главную, профиль и инженерную экспертизу. Сайт собирается Hugo Modules с [Hextra](https://github.com/imfing/hextra) v0.12.3.
 
-## Быстрый старт
+## Запуск
 
-Установите необходимые зависимости:
+Для повторения CI используйте Hugo Extended 0.164.0, Go 1.26 и Python 3.9+ для проверки экспорта. При первом запуске нужен доступ к модулям Go. Dev Container пока закрепляет более старый Hugo 0.145.0.
 
-```shell
-brew install hugo golang
-```
-
-Запустите сервер для локальной разработки:
-
-```shell
-hugo server --buildDrafts --source ./
-```
-
-## Локальная разработка
-
-Для разработки и тестирования сайта используйте следующие команды:
-
-```shell
-# Запустить сервер Hugo с автоматической перезагрузкой
-hugo server --disableFastRender --buildDrafts --source ./
-
-# Сгенерировать статический сайт
-hugo --source ./
-
-# Обновление модулей для локального тестирования
-hugo mod clean --all
-hugo mod get -u ./...
-hugo mod tidy --source ./
-
-# Обновить основную ветку темы Hextra (только для локального тестирования)
-hugo mod get -u github.com/letenkov-ru/hextra@main
-```
-
-## Управление зависимостями
-
-Проект использует [Renovate](https://github.com/renovatebot/renovate) для автоматического обновления зависимостей, включая модули Hugo и тему Hextra.  
-Renovate создаёт pull request'ы при выходе новых версий.
-
-В большинстве случаев команды обновления модулей нужны только для локальной разработки, так как в основной ветке обновления происходят через Renovate.
-
-Чтобы посмотреть текущую конфигурацию модулей, используйте:
-
-```shell
+```sh
+hugo version
+go version
 hugo mod graph
+hugo server --disableFastRender
 ```
 
-Больше информации о работе с модулями Hugo можно найти в [официальной документации](https://gohugo.io/hugo-modules/).
+Откройте http://localhost:1313/ или http://localhost:1313/en/. Для проверки production-сборки из корня репозитория выполните
+
+```sh
+out=$(mktemp -d)
+hugo --gc --minify --destination "$out" && python3 scripts/check.py "$out"
+```
+
+## Изменения
+
+- [Руководство владельца](USER_GUIDE.md) описывает тексты, контакты и каталог.
+- [Архитектура](ARCHITECTURE.md) и [ADR](docs/adr/README.md) фиксируют устройство сайта.
+- [Проверки](TESTING.md) и [отчёт](docs/RELEASE-REPORT.md) содержат сценарии, результаты и снимки.
+- [Доставка и откат](DEPLOYMENT.md) описывают GitHub Pages. Проверка PR ограничена чтением репозитория. Push в main запускает публикацию, требуется согласие владельца.
+- Обновления Renovate рассматриваются отдельными PR. Не обновляйте зависимости в рамках правок оформления.

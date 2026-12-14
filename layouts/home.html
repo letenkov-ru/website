@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{ $p := .Params }}
+<main id="content">
+  <section class="hero wrap">
+    <div>
+      <p class="label">{{ $p.role }}</p>
+      <h1>{{ $p.headline }}</h1>
+      <p>{{ $p.intro }}</p>
+      <div class="actions">
+        <a class="primary" href="#contact">{{ $p.discuss }} ↗</a>
+        <a href="#solutions">{{ $p.explore }} ↓</a>
+      </div>
+    </div>
+    {{ partial "layers.html" . }}
+  </section>
+  <section class="band" id="solutions">
+    <div class="wrap">
+      <p class="label">{{ $p.solutions }}</p>
+      <h2>{{ $p.catalog }}</h2>
+      <div class="offers">
+        {{ range $i, $item := sort hugo.Data.solutions "weight" }}
+          {{ $copy := index $item site.Language.Lang }}
+          <article id="{{ $item.id }}">
+            <div class="meta">{{ printf "%02d" (add $i 1) }} / {{ T $item.status }}</div>
+            <h3>{{ $copy.title }}</h3>
+            <p>{{ $copy.problem }} {{ $copy.offer }}</p>
+            <a href="mailto:{{ site.Params.author.email }}?subject={{ $copy.title }}" aria-label="{{ $p.ask }} — {{ $copy.title }}">{{ $p.ask }} ↗</a>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  <section class="wrap split" id="services">
+    <div><p class="label">{{ $p.services }}</p><h2>{{ $p.process }}</h2></div>
+    <ol>
+      {{ range $i, $step := $p.steps }}
+        <li><span class="meta">0{{ add $i 1 }}</span><div><h3>{{ index $step 0 }}</h3><p>{{ index $step 1 }}</p></div></li>
+      {{ end }}
+    </ol>
+  </section>
+  <section class="wrap split experience">
+    <h2>{{ $p.experience }}</h2>
+    <div><p>{{ $p.bio }}</p>{{ partial "profile-links.html" . }}</div>
+  </section>
+</main>
+{{ end }}

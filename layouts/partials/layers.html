@@ -1,0 +1,31 @@
+<svg class="layers" viewBox="0 0 460 430" fill="none" stroke="currentColor" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="currentColor" stroke="none"/>
+    </pattern>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#ecfff9"/><stop offset="1" stop-color="#57d8b8"/>
+    </linearGradient>
+    <g id="plane" stroke-linejoin="round">
+      <path d="M70 115v12l160 84 160-84v-12" fill="#158a74"/>
+      <path d="M70 115l160-84 160 84-160 84z" fill="url(#glass)"/>
+      <path d="M110 94l160 84M150 73l160 84M190 52l160 84M110 136l160-84M150 157l160-84M190 178l160-84" opacity=".38"/>
+    </g>
+  </defs>
+  <rect width="460" height="430" stroke="none" fill="url(#dots)" opacity=".32"/>
+  <path d="M30 210l200 105 200-105M30 310l200 105 200-105M230 10v400" stroke-dasharray="4 5"/>
+  {{ range slice 180 90 0 }}
+    <g transform="translate(0 {{ . }})">
+      <use href="#plane"/>
+      <path d="M70 115H30v-50M390 115h40v50" stroke-dasharray="4 3"/>
+      <circle cx="30" cy="65" r="4" fill="currentColor"/>
+      <circle cx="430" cy="165" r="4" fill="currentColor"/>
+    </g>
+  {{ end }}
+  <g stroke="#005345" stroke-width="2">
+    <path d="M110 115l40-21 80 42 80-42 40 21M190 73l40 21 40-21"/>
+    <path d="M190 115V75l40-21 40 21v40l-40 21z" fill="#00735e"/>
+    <path d="M190 75l40-21 40 21-40 21z" fill="#d2fff1"/>
+    <path d="M230 96v40l40-21V75z" fill="#004e44"/>
+  </g>
+</svg>

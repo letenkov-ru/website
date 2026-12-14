@@ -1,0 +1,17 @@
+{{ $p := site.Home.Params }}
+{{ $a := site.Params.author }}
+<footer id="contact">
+  <div class="wrap">
+    <h2>{{ $p.invite }}</h2>
+    <p>{{ $p.prompt }}</p>
+    <div class="actions">
+      <a class="primary" href="mailto:{{ $a.email }}">{{ $a.email }}</a>
+      <a href="{{ $a.telegram }}">Telegram ↗</a>
+    </div>
+    <div class="bottom">
+      <span>© {{ now.Year }} {{ site.Params.authorName }}</span>
+      <a href="{{ $a.github }}">GitHub ↗</a>
+      <a href="{{ $a.linkedin }}">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
